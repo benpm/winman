@@ -2,7 +2,7 @@
 
 . ./common.sh
 
-MIRROR=http://ftp.nluug.nl/pub/os/Linux/distr/archlinux
+MIRROR=http://mirror.i3d.net/pub/archlinux/
 
 case "$1" in
     current)
