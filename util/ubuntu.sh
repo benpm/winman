@@ -107,6 +107,9 @@ case $1 in
     artful)
         stdrepo artful $CMIRROR amd64
         ;;
+    bionic)
+        stdrepo bionic $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -137,6 +140,7 @@ case $1 in
         $0 trusty   # until 2019-04
         $0 xenial   # until 2021-04
         $0 artful   # until 2018-07
+        $0 bionic   # until 2023-04
         ;;
     all)
         $0 old
