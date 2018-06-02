@@ -102,7 +102,8 @@ case "$1" in
         fedora 27 x86_64 $CMIRROR
         ;;
     28)
-        fedora 28 x86_64 $CMIRROR
+        index rpm --sys fedora-28 --cat everything --mirror "${CMIRROR}releases/28/Everything/x86_64/os/"
+        index rpm --sys fedora-28 --cat everything --mirror "${CMIRROR}updates/28/Everything/x86_64/"
         ;;
     old)
         $0 1
