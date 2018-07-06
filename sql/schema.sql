@@ -225,14 +225,16 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (172,'CentOS',     '6.7',   'centos-6.7',      40),
   (173,'CentOS',     '6.8',   'centos-6.8',      41),
   (174,'CentOS',     '6.9',   'centos-6.9',      42),
-  (175,'CentOS',     '7.0',   'centos-7.0',      43),
-  (176,'CentOS',     '7.1',   'centos-7.1',      44),
-  (177,'CentOS',     '7.2',   'centos-7.2',      45),
-  (178,'CentOS',     '7.3',   'centos-7.3',      46),
-  (179,'CentOS',     '7.4',   'centos-7.4',      47),
+  (175,'CentOS',     '7.0',   'centos-7.0',      44),
+  (176,'CentOS',     '7.1',   'centos-7.1',      45),
+  (177,'CentOS',     '7.2',   'centos-7.2',      46),
+  (178,'CentOS',     '7.3',   'centos-7.3',      47),
+  (179,'CentOS',     '7.4',   'centos-7.4',      48),
   (180,'Ubuntu',     '18.04', 'ubuntu-bionic',   27),
   (181,'Fedora',     '28',    'fedora-28',       27),
-  (182,'CentOS',     '7.5',   'centos-7.5',      48);
+  (182,'CentOS',     '7.5',   'centos-7.5',      49),
+  (183,'CentOS',     '6.10',  'centos-6.10',     43),
+  (184,'FreeBSD',    '11.2',  'freebsd-11.2',    63);
 
 
 -- Removes any path components and compression extensions from the filename.
