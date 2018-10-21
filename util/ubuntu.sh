@@ -110,6 +110,9 @@ case $1 in
     bionic)
         stdrepo bionic $CMIRROR amd64
         ;;
+    cosmic)
+        stdrepo cosmic $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -135,12 +138,13 @@ case $1 in
         $0 wily
         $0 yakkety
         $0 zesty
+        $0 artful
         ;;
     current)
         $0 trusty   # until 2019-04
         $0 xenial   # until 2021-04
-        $0 artful   # until 2018-07
         $0 bionic   # until 2023-04
+        $0 cosmic   # until 2019-07
         ;;
     all)
         $0 old

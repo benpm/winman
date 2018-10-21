@@ -234,7 +234,8 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (181,'Fedora',     '28',    'fedora-28',       27),
   (182,'CentOS',     '7.5',   'centos-7.5',      49),
   (183,'CentOS',     '6.10',  'centos-6.10',     43),
-  (184,'FreeBSD',    '11.2',  'freebsd-11.2',    63);
+  (184,'FreeBSD',    '11.2',  'freebsd-11.2',    63),
+  (185,'Ubuntu',     '18.10', 'ubuntu-cosmic',   28);
 
 
 -- Removes any path components and compression extensions from the filename.
