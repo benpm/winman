@@ -71,10 +71,10 @@ case "$1" in
         $0 etch
         $0 lenny
         $0 squeeze
-        ;;
-    current)
         $0 wheezy
         $0 jessie
+        ;;
+    current)
         $0 stretch
         ;;
     all)
