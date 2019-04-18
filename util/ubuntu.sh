@@ -113,6 +113,9 @@ case $1 in
     cosmic)
         stdrepo cosmic $CMIRROR amd64
         ;;
+    disco)
+        stdrepo disco $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -145,6 +148,7 @@ case $1 in
         $0 xenial   # until 2021-04
         $0 bionic   # until 2023-04
         $0 cosmic   # until 2019-07
+        $0 disco    # until 2020-01
         ;;
     all)
         $0 old
