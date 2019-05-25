@@ -190,7 +190,7 @@ impl<'a> ArchiveEntry<'a> {
         str::from_utf8(c_str.to_bytes()).ok()
             // Perform some simple opinionated normalization. Full normalization might be better,
             // but also slower and more complex. This solution covers the most important cases.
-            .map(|s| s.trim_left_matches('/').trim_left_matches("./").trim_right_matches('/'))
+            .map(|s| s.trim_start_matches('/').trim_start_matches("./").trim_end_matches('/'))
     }
 
     pub fn size(&self) -> usize {

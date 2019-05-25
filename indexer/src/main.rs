@@ -93,7 +93,7 @@ fn main() {
     unsafe { pkg::DRY_RUN = arg.is_present("dry") };
 
     let verbose = arg.occurrences_of("v");
-    env_logger::Builder::new()
+    env_logger::Builder::from_default_env()
         .filter(Some("indexer"), match verbose {
             0 => log::LevelFilter::Warn,
             1 => log::LevelFilter::Info,

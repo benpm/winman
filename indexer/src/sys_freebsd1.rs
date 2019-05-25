@@ -92,7 +92,7 @@ pub fn sync(pg: &postgres::GenericConnection, sys: i32, arch: &str, mirror: &str
 
 
 fn trimext(n: &str) -> &str {
-    n.trim_right_matches(".tgz").trim_right_matches(".tbz")
+    n.trim_end_matches(".tgz").trim_end_matches(".tbz")
 }
 
 
