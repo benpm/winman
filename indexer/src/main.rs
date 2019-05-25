@@ -8,7 +8,7 @@ extern crate libc;
 extern crate ring;
 extern crate encoding;
 extern crate postgres;
-extern crate hyper;
+extern crate reqwest;
 extern crate url;
 extern crate chrono;
 extern crate quick_xml;
