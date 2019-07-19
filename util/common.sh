@@ -21,8 +21,8 @@ index_deb() {
   local MIRROR=$2
   local DISTRO=$3
   local COMPONENTS=$4
-  local ARCH=${6:-"i386"}
   local CONTENTS=${5:-"dists/$DISTRO/Contents-$ARCH.gz"}
+  local ARCH=${6:-"i386"}
 
   for CMP in $COMPONENTS; do
     local CONT=$CONTENTS
