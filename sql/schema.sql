@@ -242,7 +242,8 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (189,'Ubuntu',     '19.04', 'ubuntu-disco',    29),
   (190,'Debian',     '10.0',  'debian-buster',   14),
   (191,'Fedora',     '30',    'fedora-30',       29),
-  (192,'FreeBSD',    '11.3',  'freebsd-11.3',    64);
+  (192,'FreeBSD',    '11.3',  'freebsd-11.3',    64),
+  (193,'Ubuntu',     '19.10', 'ubuntu-eoan',     30);
 
 
 -- Removes any path components and compression extensions from the filename.

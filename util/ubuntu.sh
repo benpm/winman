@@ -116,6 +116,9 @@ case $1 in
     disco)
         stdrepo disco $CMIRROR amd64
         ;;
+    eoan)
+        stdrepo eoan $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -136,19 +139,20 @@ case $1 in
         $0 raring
         $0 quantal
         $0 saucy
+        $0 trusty
         $0 utopic
         $0 vivid
         $0 wily
         $0 yakkety
         $0 zesty
         $0 artful
+        $0 cosmic
         ;;
     current)
-        $0 trusty   # until 2019-04
         $0 xenial   # until 2021-04
         $0 bionic   # until 2023-04
-        $0 cosmic   # until 2019-07
         $0 disco    # until 2020-01
+        $0 eoan     # until 2020-07
         ;;
     all)
         $0 old
