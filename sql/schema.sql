@@ -250,7 +250,8 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (197,'Fedora',     '31',    'fedora-31',       30),
   (198,'FreeBSD',    '12.1',  'freebsd-12.1',    71),
   (199,'Ubuntu',     '20.04', 'ubuntu-focal',    31),
-  (200,'CentOS',     '7.8',   'centos-7.8',      52);
+  (200,'CentOS',     '7.8',   'centos-7.8',      52),
+  (201,'CentOS',     '8.2',   'centos-8.2',      62);
 
 
 -- Removes any path components and compression extensions from the filename.
