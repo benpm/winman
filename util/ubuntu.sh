@@ -122,6 +122,9 @@ case $1 in
     focal)
         stdrepo focal $CMIRROR amd64
         ;;
+    groovy)
+        stdrepo groovy $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -151,12 +154,13 @@ case $1 in
         $0 artful
         $0 cosmic
         $0 disco
+        $0 eoan
         ;;
     current)
         $0 xenial   # until 2021-04
         $0 bionic   # until 2023-04
-        $0 eoan     # until 2020-07
         $0 focal    # until 2030-04
+        $0 groovy   # until 2021-07
         ;;
     all)
         $0 old
