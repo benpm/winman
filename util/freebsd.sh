@@ -607,6 +607,18 @@ case $1 in
         index_core freebsd-12.1 "${MIR}base.txz" core-base 2019-11-04
         index freebsd2 --sys freebsd-12.1 --mirror "$PKG"
         ;;
+    12.2)
+        MIR="${CMIRROR}amd64/12.2-RELEASE/"
+        PKG="${PMIRROR}FreeBSD:12:amd64/release_2/"
+        index_core freebsd-12.2 "${MIR}base.txz" core-base 2020-10-27
+        index freebsd2 --sys freebsd-12.2 --mirror "$PKG"
+        ;;
+    13.0)
+        MIR="${CMIRROR}amd64/13.0-RELEASE/"
+        PKG="${PMIRROR}FreeBSD:13:amd64/release_0/"
+        index_core freebsd-13.0 "${MIR}base.txz" core-base 2021-04-13
+        index freebsd2 --sys freebsd-13.0 --mirror "$PKG"
+        ;;
     old)
         $0 1.0
         $0 2.0.5
@@ -676,5 +688,7 @@ case $1 in
         $0 11.4
         $0 12.0
         $0 12.1
+        $0 12.2
+        $0 13.0
         ;;
 esac
