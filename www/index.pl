@@ -185,9 +185,9 @@ sub about {
    formatting - like tables - or didn't correctly display non-ASCII characters.
    <br /><br />
    Nowadays there are many good alternatives, but Manned.org was one of the
-   sites created in order to improve situation. This site aims to index the
-   manual pages from a variaty of systems, both old and new, and allows you to
-   browse through the various versions of a manual page to find out how each
+   sites created in order to improve that situation. This site aims to index
+   the manual pages from a variaty of systems, both old and new, and allows you
+   to browse through the various versions of a manual page to find out how each
    system behaves. The manuals are stored in the database as UTF-8, and are
    passed through <a href="http://www.gnu.org/software/groff/">groff</a> to
    render them in (mostly) the same way as they are displayed in your terminal.
