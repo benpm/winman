@@ -1012,10 +1012,12 @@ sub dbManPref {
   # 3. stdloc:   Prefer man pages in standard locations
   # 4. secmatch: Prefer an exact section match
   # 5. arch:     Prefer Arch over other systems (because it tends to be the most up-to-date, and closest to upstreams)
-  # 6. sysrel:   Prefer a later system release over an older release
-  # 7. secorder: Lower sections before higher sections (because man does it this way, for some reason)
-  # 8. pkgdate:  Prefer more recent packages (cross-distro)
-  # 9. Fall back on hash comparison, to ensure the result is stable
+  # 6. ubuntu:   If there's no Arch, prefer Ubuntu over other systems (again, tends to be more up-to-date)
+  #              (also resolves distro-specific tooling disputes such as https://code.blicky.net/yorhel/manned/issues/1 )
+  # 7. sysrel:   Prefer a later system release over an older release
+  # 8. secorder: Lower sections before higher sections (because man does it this way, for some reason)
+  # 9. pkgdate:  Prefer more recent packages (cross-distro)
+  # 10.Fall back on hash comparison, to ensure the result is stable
 
   $s->dbAll(q{
     WITH unfiltered AS (
@@ -1035,8 +1037,10 @@ sub dbManPref {
       SELECT * FROM f_stdloc WHERE NOT EXISTS(SELECT 1 FROM f_stdloc WHERE (man).section = ?) OR (man).section = ?
     ), f_arch AS(
       SELECT * FROM f_secmatch WHERE NOT EXISTS(SELECT 1 FROM f_secmatch WHERE (sys).id = 1) OR (sys).id = 1
+    ), f_ubuntu AS(
+      SELECT * FROM f_arch WHERE NOT EXISTS(SELECT 1 FROM f_arch WHERE (sys).name = 'Ubuntu') OR (sys).name = 'Ubuntu'
     ), f_sysrel AS(
-      SELECT * FROM f_arch a WHERE NOT EXISTS(SELECT 1 FROM f_arch b WHERE (a.sys).name = (b.sys).name AND (a.sys).relorder < (b.sys).relorder)
+      SELECT * FROM f_ubuntu a WHERE NOT EXISTS(SELECT 1 FROM f_ubuntu b WHERE (a.sys).name = (b.sys).name AND (a.sys).relorder < (b.sys).relorder)
     ), f_secorder AS(
       SELECT * FROM f_sysrel a WHERE NOT EXISTS(SELECT 1 FROM f_sysrel b WHERE (a.man).section > (b.man).section)
     ), f_pkgdate AS(
