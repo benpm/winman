@@ -125,6 +125,10 @@ case "$1" in
         index rpm --sys fedora-33 --cat everything --mirror "${CMIRROR}releases/33/Everything/x86_64/os/"
         index rpm --sys fedora-33 --cat everything --mirror "${CMIRROR}updates/33/Everything/x86_64/"
         ;;
+    34)
+        index rpm --sys fedora-34 --cat everything --mirror "${CMIRROR}releases/34/Everything/x86_64/os/"
+        index rpm --sys fedora-34 --cat everything --mirror "${CMIRROR}updates/34/Everything/x86_64/"
+        ;;
     old)
         $0 1
         $0 2
@@ -161,6 +165,7 @@ case "$1" in
     current)
         $0 32
         $0 33
+        $0 34
         ;;
     all)
         $0 old
