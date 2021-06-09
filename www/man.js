@@ -454,7 +454,7 @@ function dsResults(hr, obj) {
     ));
 
     ul.appendChild(tag('li', tag('a', {href:'#', onclick: buttonclick,
-      'data-url': '/json/tree.json?hash='+hash+';name='+name+';section='+section,
+      'data-url': '/json/tree.json?hash='+hash,
       'data-p': 'This manual page was found in the following locations.'},
       'locations')));
   })();

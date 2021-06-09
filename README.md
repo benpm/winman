@@ -13,11 +13,12 @@ Ironically, documentation about how things work is completely lacking.
 
 ### Web front-end
 
-- DBI
-- DBD::Pg
-- TUWF
-- JSON::XS
 - AnyEvent
+- DBD::Pg
+- DBI
+- JSON::XS
+- SQL::Interp
+- TUWF
 
 ### Man page indexer
 
