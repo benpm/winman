@@ -2,7 +2,7 @@
 
 . ./common.sh
 
-MIRROR=http://mirror.i3d.net/pub/archlinux/
+MIRROR=http://mirror.ams1.nl.leaseweb.net/archlinux/
 
 case "$1" in
     current)

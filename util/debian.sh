@@ -65,7 +65,11 @@ case "$1" in
         ;;
     bullseye)
         index_deb debian-bullseye $CMIRROR bullseye "main contrib non-free" cmp amd64
-        #index_deb debian-bullseye $CMIRROR bullseye-updates "main contrib non-free" cmp amd64
+        index_deb debian-bullseye $CMIRROR bullseye-updates "main contrib non-free" cmp amd64
+        ;;
+    bookworm)
+        index_deb debian-bookworm $CMIRROR bookworm "main contrib non-free" cmp amd64
+        #index_deb debian-bookworm $CMIRROR bookworm-updates "main contrib non-free" cmp amd64
         ;;
     old)
         $0 buzz
@@ -86,6 +90,7 @@ case "$1" in
         $0 stretch
         $0 buster
         $0 bullseye
+        $0 bookworm
         ;;
     all)
         $0 old
