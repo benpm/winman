@@ -263,7 +263,8 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (210,'Ubuntu',     '21.04', 'ubuntu-hirsute',  33),
   (211,'Fedora',     '34',    'fedora-34',       33),
   (212,'Debian',     '11 (stable)','debian-bullseye',15),
-  (213,'Debian',     '12 (testing)','debian-bookworm',16);
+  (213,'Debian',     '12 (testing)','debian-bookworm',16),
+  (214,'CentOS',     '8.4',   'centos-8.4',      64);
 
 
 -- Removes any path components and compression extensions from the filename.
