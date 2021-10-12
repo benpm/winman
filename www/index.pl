@@ -76,7 +76,7 @@ sub normalize_name { $_[0] =~ s/%5b/[/irg =~ s/%5d/]/irg =~ s/%20/ /rg }
 # Subquery returning all packages that have a man page.
 my $packages_with_man = '(SELECT * FROM packages p WHERE EXISTS(SELECT 1 FROM package_versions pv WHERE pv.package = p.id AND EXISTS(SELECT 1 FROM man m WHERE m.package = pv.id)))';
 
-sub escape_like { $_[0] =~ s/([_%])/\\$1/rg }
+sub escape_like { $_[0] =~ s/([_%\\])/\\$1/rg }
 
 sub sql_join {
     my $sep = shift;
