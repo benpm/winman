@@ -128,6 +128,9 @@ case $1 in
     hirsute)
         stdrepo hirsute $CMIRROR amd64
         ;;
+    impish)
+        stdrepo impish $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -152,6 +155,7 @@ case $1 in
         $0 utopic
         $0 vivid
         $0 wily
+        $0 xenial
         $0 yakkety
         $0 zesty
         $0 artful
@@ -160,11 +164,11 @@ case $1 in
         $0 eoan
         ;;
     current)
-        $0 xenial   # until 2021-04
         $0 bionic   # until 2023-04
         $0 focal    # until 2030-04
         $0 groovy   # until 2021-07
         $0 hirsute  # until 2022-01
+        $0 impish   # until 2022-07
         ;;
     all)
         $0 old
