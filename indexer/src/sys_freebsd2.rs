@@ -19,7 +19,7 @@ fn getpkgsite(mut ent: Option<ArchiveEntry>) -> Result<ArchiveEntry> {
 }
 
 
-pub fn sync(pg: &postgres::GenericConnection, sys: i32, mirror: &str) -> Result<()> {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str) -> Result<()> {
     let path = format!("{}packagesite.txz", mirror);
     let mut rd = open::Path{path: &path, cache: true, canbelocal: false}.open()?;
 

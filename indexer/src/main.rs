@@ -27,12 +27,12 @@ mod sys_rpm;
 
 
 // Convenience function to get a system id by short-name. Panics if the system doesn't exist.
-fn sysbyshort(conn: &postgres::GenericConnection, short: &str) -> i32 {
-    let r = conn.query("SELECT id FROM systems WHERE short = $1", &[&short]).unwrap();
-    if r.is_empty() {
+fn sysbyshort<T>(conn: &mut T, short: &str) -> i32 where T: postgres::GenericClient {
+    if let Some(r) = conn.query_opt("SELECT id FROM systems WHERE short = $1", &[&short]).unwrap() {
+        return r.get(0);
+    } else {
         panic!("Invalid system: {}", short);
     }
-    r.get(0).get(0)
 }
 
 
@@ -112,7 +112,7 @@ fn main() {
         Ok(x) => x,
         Err(_) => { error!("MANNED_PG not set."); return }
     };
-    let db = match postgres::Connection::connect(&dbhost[..], postgres::TlsMode::None) {
+    let mut db = match postgres::Client::connect(&dbhost[..], postgres::tls::NoTls) {
         Ok(x) => x,
         Err(x) => { error!("Can't connect to postgres: {}", x); return },
     };
@@ -125,9 +125,10 @@ fn main() {
             "max" => pkg::Date::Max,
             s => pkg::Date::Known(s),
         };
-        pkg::pkg(&db, pkg::PkgOpt {
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        pkg::pkg(&mut db, pkg::PkgOpt {
             force: matches.is_present("force"),
-            sys: sysbyshort(&db, matches.value_of("sys").unwrap()),
+            sys: sys,
             cat: matches.value_of("cat").unwrap(),
             pkg: matches.value_of("pkg").unwrap(),
             ver: matches.value_of("ver").unwrap(),
@@ -138,16 +139,16 @@ fn main() {
     }
 
     if let Some(matches) = arg.subcommand_matches("arch") {
-        sys_arch::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_arch::sync(&mut db, sys,
             matches.value_of("mirror").unwrap(),
             matches.value_of("repo").unwrap()
         );
     }
 
     if let Some(matches) = arg.subcommand_matches("deb") {
-        sys_deb::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_deb::sync(&mut db, sys,
             matches.value_of("mirror").unwrap(),
             matches.value_of("contents").map(|e| { open::Path{ path: e, cache: true, canbelocal: true} }),
             open::Path{ path: matches.value_of("packages").unwrap(), cache: true, canbelocal: true},
@@ -155,31 +156,31 @@ fn main() {
     }
 
     if let Some(matches) = arg.subcommand_matches("freebsd1") {
-        sys_freebsd1::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_freebsd1::sync(&mut db, sys,
             matches.value_of("arch").unwrap(),
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));
     }
 
     if let Some(matches) = arg.subcommand_matches("freebsd2") {
-        sys_freebsd2::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_freebsd2::sync(&mut db, sys,
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));
     }
 
     if let Some(matches) = arg.subcommand_matches("rpmdir") {
-        sys_rpmdir::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_rpmdir::sync(&mut db, sys,
             matches.value_of("cat").unwrap(),
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));
     }
 
     if let Some(matches) = arg.subcommand_matches("rpm") {
-        sys_rpm::sync(&db,
-            sysbyshort(&db, matches.value_of("sys").unwrap()),
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_rpm::sync(&mut db, sys,
             matches.value_of("cat").unwrap(),
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));

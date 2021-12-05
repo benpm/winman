@@ -9,7 +9,7 @@ Ironically, documentation about how things work is completely lacking.
 
 - perl: A somewhat recent version (no idea which, due to my XS usage)
 - postgresql: Also a somewhat recent version
-- rust + cargo (1.13+)
+- rust: Version who-knows-which
 
 ### Web front-end
 

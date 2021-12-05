@@ -75,7 +75,7 @@ fn read_desc(rd: &mut archive::ArchiveEntry) -> Result<Option<Meta>> {
 }
 
 
-pub fn sync(pg: &postgres::GenericConnection, sys: i32, mirror: &str, repo: &str) {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, repo: &str) {
     info!("Reading packages from {} {}", mirror, repo);
 
     let path = format!("{}/{}/os/x86_64/{1:}.files.tar.gz", mirror, repo);

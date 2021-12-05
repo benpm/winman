@@ -48,23 +48,23 @@ pub struct PkgOpt<'a> {
 }
 
 
-fn insert_pkg(tr: &postgres::transaction::Transaction, opt: &PkgOpt) -> Option<i32> {
+fn insert_pkg(tr: &mut postgres::Transaction, opt: &PkgOpt) -> Option<i32> {
     let pkginfo = format!("sys {} / {} / {} - {} @ {:?} @ {}", opt.sys, opt.cat, opt.pkg, opt.ver, opt.date, opt.file.path);
 
     // The ON CONFLICT .. DO UPDATE is used instead of DO NOTHING because in that case the
     // RETURNING clause wouldn't give us a package id.
     let q = "INSERT INTO packages (system, category, name) VALUES($1, $2, $3)
         ON CONFLICT ON CONSTRAINT packages_system_name_category_key DO UPDATE SET name=$3 RETURNING id";
-    let pkgid: i32 = match tr.query(q, &[&opt.sys, &opt.cat, &opt.pkg]) {
+    let pkgid: i32 = match tr.query_one(q, &[&opt.sys, &opt.cat, &opt.pkg]) {
         Err(e) => {
             error!("Can't insert package in database: {}", e);
             return None;
         },
-        Ok(r) => r.get(0).get(0),
+        Ok(r) => r.get(0),
     };
 
     let q = "SELECT id FROM package_versions WHERE package = $1 AND version = $2";
-    let res = tr.query(q, &[&pkgid, &opt.ver]).unwrap();
+    let res = tr.query_opt(q, &[&pkgid, &opt.ver]).unwrap();
 
     let verid : i32;
 
@@ -73,27 +73,27 @@ fn insert_pkg(tr: &postgres::transaction::Transaction, opt: &PkgOpt) -> Option<i
         _ => "1980-01-01", // Placeholder
     };
 
-    if res.is_empty() {
+    if res.is_none() {
         let q = "INSERT INTO package_versions (package, version, released, arch) VALUES($1, $2, $3::text::date, $4) RETURNING id";
-        verid = tr.query(q, &[&pkgid, &opt.ver, &date, &opt.arch]).unwrap().get(0).get(0);
+        verid = tr.query_one(q, &[&pkgid, &opt.ver, &date, &opt.arch]).unwrap().get(0);
         info!("New package pkgid {} verid {}, {}", pkgid, verid, pkginfo);
         Some(verid)
 
     } else if opt.force {
         // XXX: Should we update released & arch here?
-        verid = res.get(0).get(0);
+        verid = res?.get(0);
         info!("Overwriting package pkgid {} verid {}, {}", pkgid, verid, pkginfo);
         tr.query("DELETE FROM man WHERE package = $1", &[&verid]).unwrap();
         Some(verid)
 
     } else {
-        debug!("Package already in database, pkgid {} verid {}, {}", pkgid, res.get(0).get::<usize,i32>(0), pkginfo);
+        debug!("Package already in database, pkgid {} verid {}, {}", pkgid, res?.get::<usize,i32>(0), pkginfo);
         None
     }
 }
 
 
-fn insert_man_row(tr: &postgres::GenericConnection, verid: i32, path: &str, enc: &str, hash: &[u8]) {
+fn insert_man_row<T: postgres::GenericClient>(tr: &mut T, verid: i32, path: &str, enc: &str, hash: &[u8]) {
     let (name, sect, locale) = man::parse_path(path).unwrap();
     let locale = if locale == "" { None } else { Some(locale) };
     if let Err(e) = tr.execute(
@@ -107,7 +107,7 @@ fn insert_man_row(tr: &postgres::GenericConnection, verid: i32, path: &str, enc:
 }
 
 
-fn insert_man(tr: &postgres::GenericConnection, verid: i32, paths: &[&str], ent: &mut Read) {
+fn insert_man<T: postgres::GenericClient>(tr: &mut T, verid: i32, paths: &[&str], ent: &mut Read) {
     let (dig, enc, mut cont) = match man::decode(paths, ent) {
         Err(e) => { error!("Error decoding {}: {}", paths[0], e); return },
         Ok(x) => x,
@@ -131,14 +131,16 @@ fn insert_man(tr: &postgres::GenericConnection, verid: i32, paths: &[&str], ent:
 }
 
 
-fn insert_link(tr: &postgres::GenericConnection, verid: i32, src: &str, dest: &str) {
-    let res = tr.query("SELECT hash, encoding FROM man WHERE package = $1 AND filename = '/'||$2", &[&verid, &dest]).unwrap();
-    if res.is_empty() { /* Can happen if man::decode() failed previously. */
-        error!("Link to unindexed man page: {} -> {}", src, dest);
-        return;
-    }
-    let hash: Vec<u8> = res.get(0).get(0);
-    let enc: String = res.get(0).get(1);
+fn insert_link<T>(tr: &mut T, verid: i32, src: &str, dest: &str) where T: postgres::GenericClient {
+    let res = match tr.query_opt("SELECT hash, encoding FROM man WHERE package = $1 AND filename = '/'||$2", &[&verid, &dest]).unwrap() {
+        None => { /* Can happen if man::decode() failed previously. */
+            error!("Link to unindexed man page: {} -> {}", src, dest);
+            return;
+        },
+        Some(x) => x
+    };
+    let hash: Vec<u8> = res.get(0);
+    let enc: String = res.get(1);
     insert_man_row(tr, verid, src, &enc, &hash);
     info!("Inserted man link: {} -> {}", src, dest);
 }
@@ -173,19 +175,20 @@ fn with_pkg<F,T>(opt: &mut PkgOpt, cb: F) -> std::io::Result<T>
 }
 
 
-fn index_pkg(tr: &postgres::GenericConnection, mut opt: PkgOpt, verid: i32) -> std::io::Result<()> {
-    let indexfunc = |paths: &[&str], ent: &mut ArchiveEntry| {
-        insert_man(tr, verid, paths, ent);
-        Ok(()) /* Don't propagate errors, continue handling other man pages */
-    };
-
+fn index_pkg<T: postgres::GenericClient>(tr: &mut T, mut opt: PkgOpt, verid: i32) -> std::io::Result<()> {
     let missed = with_pkg(&mut opt, |e, opt| {
-            archread::FileList::read(e, man::ismanpath, |ent| opt.date.update(ent), &indexfunc)
+            archread::FileList::read(e, man::ismanpath, |ent| opt.date.update(ent), |paths, ent| {
+                insert_man(tr, verid, paths, ent);
+                Ok(())
+            })
         })?.links(|src, dest| { insert_link(tr, verid, src, dest) });
 
     if let Some(missed) = missed {
         warn!("Some links were missed, reading package again");
-        with_pkg(&mut opt, |e, _| { missed.read(e, indexfunc) })?
+        with_pkg(&mut opt, |e, _| { missed.read(e, |paths, ent| {
+            insert_man(tr, verid, paths, ent);
+            Ok(())
+        }) })?
     }
 
     match opt.date {
@@ -201,21 +204,20 @@ fn index_pkg(tr: &postgres::GenericConnection, mut opt: PkgOpt, verid: i32) -> s
 }
 
 
-pub fn pkg(conn: &postgres::GenericConnection, opt: PkgOpt) {
-    let tr = conn.transaction().unwrap();
-    tr.set_rollback();
+pub fn pkg<T>(conn: &mut T, opt: PkgOpt) where T: postgres::GenericClient {
+    let mut tr = conn.transaction().unwrap();
 
-    let verid = match insert_pkg(&tr, &opt) { Some(x) => x, None => return };
+    let verid = match insert_pkg(&mut tr, &opt) { Some(x) => x, None => return };
     if unsafe { DRY_RUN } {
         return;
     }
 
-    match index_pkg(&tr, opt, verid) {
-        Err(e) => error!("Error reading package: {}", e),
-        Ok(_) => tr.set_commit()
+    if let Err(e) = index_pkg(&mut tr, opt, verid) {
+        error!("Error reading package: {}", e);
+        return;
     }
 
-    if let Err(e) = tr.finish() {
+    if let Err(e) = tr.commit() {
         error!("Error finishing transaction: {}", e);
     }
 }

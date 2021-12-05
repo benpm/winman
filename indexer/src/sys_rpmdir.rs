@@ -5,7 +5,7 @@ use postgres;
 use open;
 use pkg;
 
-pub fn sync(pg: &postgres::GenericConnection, sys: i32, cat: &str, mirror: &str) -> Result<()> {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror: &str) -> Result<()> {
     let pkgs : Vec<String> = open::Path{path: mirror, cache: true, canbelocal: false}
         .dirlist()?.into_iter()
         .filter_map(|(n,d)| if d { None } else { Some(n) })

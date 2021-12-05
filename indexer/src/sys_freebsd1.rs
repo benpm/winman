@@ -26,7 +26,7 @@ use pkg;
 // 'pear-PHPUnit version 1.3.3', because there is a 'pear' package in 'Latest' but no
 // 'pear-PHPUnit'. This is handled with a static list of package names to add to the 'pkgs' list,
 // see EXTRA_PKGS below.
-pub fn sync(pg: &postgres::GenericConnection, sys: i32, arch: &str, mirror: &str) -> Result<()> {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, arch: &str, mirror: &str) -> Result<()> {
     let path = format!("{}Latest/", mirror);
     let mut pkgs : Vec<String> = open::Path{path: &path, cache: true, canbelocal: false}
         .dirlist()?.into_iter()
