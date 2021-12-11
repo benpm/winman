@@ -7,6 +7,7 @@ mod archread;
 mod man;
 mod open;
 mod pkg;
+mod sys_alpine;
 mod sys_arch;
 mod sys_deb;
 mod sys_freebsd1;
@@ -40,6 +41,12 @@ fn main() {
             (@arg date: --date +required +takes_value "Package release date")
             (@arg arch: --arch +takes_value "Architecture")
             (@arg FILE: +required "Package file")
+        )
+        (@subcommand alpine =>
+            (about: "Index an Alpine Linux repository")
+            (@arg sys: --sys +required +takes_value "System short-name")
+            (@arg mirror: --mirror +required +takes_value "Mirror URL")
+            (@arg repo: --repo +required +takes_value "Repository name")
         )
         (@subcommand arch =>
             (about: "Index an Arch Linux repository")
@@ -125,6 +132,14 @@ fn main() {
             arch: matches.value_of("arch"),
             file: open::Path{ path: matches.value_of("FILE").unwrap(), cache: false, canbelocal: true},
         });
+    }
+
+    if let Some(matches) = arg.subcommand_matches("alpine") {
+        let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
+        sys_alpine::sync(&mut db, sys,
+            matches.value_of("mirror").unwrap(),
+            matches.value_of("repo").unwrap()
+        );
     }
 
     if let Some(matches) = arg.subcommand_matches("arch") {
