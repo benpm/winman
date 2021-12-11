@@ -204,7 +204,7 @@ pub fn decode(paths: &[&str], ent: &mut Read) -> io::Result<(digest::Digest,&'st
         return Err(io::Error::new(io::ErrorKind::InvalidData, e));
     }
 
-    let dig = digest::digest(&digest::SHA1, &data);
+    let dig = digest::digest(&digest::SHA1_FOR_LEGACY_USE_ONLY, &data);
 
     // Create a list of encodings to try, starting with UTF-8
     let mut encs : Vec<EncodingRef> = vec![all::UTF_8];

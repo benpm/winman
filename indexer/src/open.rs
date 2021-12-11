@@ -3,9 +3,8 @@ use std::fs::{File,create_dir_all,metadata,read_dir,remove_file};
 use std::time::{Duration,SystemTime};
 use regex::bytes::Regex;
 use ring::digest;
-use url::Url;
-use url::percent_encoding::percent_decode;
-use reqwest;
+use percent_encoding::percent_decode;
+use ureq;
 
 
 const CACHE_PATH: &'static str = "/var/tmp/manned-indexer";
@@ -20,29 +19,16 @@ pub struct Path<'a> {
 }
 
 
-fn cache_fn(url: &Url) -> String {
-    let name = url.path_segments().unwrap().last().unwrap();
-    let name = if name == "" { "index" } else { name };
-
-    let hash = digest::digest(&digest::SHA1, url.as_str().as_bytes())
-        .as_ref()[0..8].into_iter()
-        .fold(0u64, |a, &e| (a<<8) + e as u64);
-
-    format!("{}/{}-{}-{:x}", CACHE_PATH, url.host_str().unwrap(), name, hash)
-}
-
-
 fn fetch(url: &str) -> Result<Box<Read>> {
-    let res = try!(reqwest::Client::new()
-        .get(url)
-        .header("User-Agent", "Man page crawler (info@manned.org; https://manned.org/)")
-        .send()
-        .map_err(|e| Error::new(ErrorKind::Other, format!("Reqwest: {}", e)))
+    let res = try!(ureq::get(url)
+        .set("User-Agent", "Man page crawler (info@manned.org; https://manned.org/)")
+        .call()
+        .map_err(|e| Error::new(ErrorKind::Other, format!("Ureq: {}", e)))
     );
-    if !res.status().is_success() {
+    if res.status() != 200 {
         return Err(Error::new(ErrorKind::Other, format!("HTTP: {}", res.status()) ));
     }
-    Ok(Box::new(res) as Box<Read>)
+    Ok(Box::new(res.into_reader()) as Box<Read>)
 }
 
 
@@ -66,27 +52,26 @@ pub fn clear_cache() -> Result<()> {
 
 impl<'a> Path<'a> {
     pub fn open(&self) -> Result<Box<Read>> {
-        if let Ok(url) = Url::parse(self.path) {
-            if url.scheme() != "http" {
-                return Err(Error::new(ErrorKind::Other, "Invalid scheme"));
-            }
-
+        if self.path.starts_with("http://") || self.path.starts_with("https://") {
             if self.cache {
-                let cfn = cache_fn(&url);
+                let hash = digest::digest(&digest::SHA256, self.path.as_bytes())
+                    .as_ref()[0..8].into_iter()
+                    .fold(0u64, |a, &e| (a<<8) + e as u64);
+
+                let cfn = format!("{}/{:x}", CACHE_PATH, hash);
                 if let Ok(f) = file(&cfn) {
                     return Ok(f);
                 }
                 {
-                    let mut rd = try!(fetch(url.as_str()));
+                    let mut rd = try!(fetch(self.path));
                     let mut wr = try!(File::create(&cfn));
                     try!(copy(&mut rd, &mut wr));
                 }
                 file(&cfn)
 
             } else {
-                fetch(url.as_str())
+                fetch(self.path)
             }
-
         } else if self.canbelocal {
             file(self.path)
 

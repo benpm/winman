@@ -8,10 +8,10 @@ extern crate libc;
 extern crate ring;
 extern crate encoding;
 extern crate postgres;
-extern crate reqwest;
-extern crate url;
+extern crate ureq;
 extern crate chrono;
 extern crate quick_xml;
+extern crate percent_encoding;
 
 mod archive;
 mod archread;
