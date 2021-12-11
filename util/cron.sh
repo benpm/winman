@@ -3,6 +3,7 @@
 PSQL="psql -U manned -Awtq"
 
 
+./alpine.sh current
 ./arch.sh current
 ./debian.sh current
 ./centos.sh current

@@ -425,6 +425,12 @@ TUWF::get '/info/about' => sub {
      public repositories of Linux distributions. In particular:<br />
     </p>
     <dl>
+      <dt>Alpine Linux</dt><dd>
+       The main (since 3.0) and community (since 3.3) repositories are indexed
+       for the x86_64 architecture. Indexing started in December 2021, packages
+       and releases not available in the repositories at that time have not
+       been indexed. I haven't found an archive for version 2.x releases
+       yet.</dd>
       <dt>Arch Linux</dt><dd>
        The core, extra and community repositories are fetched from a local
        Arch mirror. Indexing started around begin June 2012. The i686

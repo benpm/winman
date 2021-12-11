@@ -265,8 +265,24 @@ INSERT INTO systems (id, name, release, short, relorder) VALUES
   (212,'Debian',     '11 (stable)','debian-bullseye',15),
   (213,'Debian',     '12 (testing)','debian-bookworm',16),
   (214,'CentOS',     '8.4',   'centos-8.4',      64),
-  (215,'Ubuntu',     '21.10', 'ubuntu-impish',  34),
-  (216,'CentOS',     '8.5',   'centos-8.5',      65);
+  (215,'Ubuntu',     '21.10', 'ubuntu-impish',   34),
+  (216,'CentOS',     '8.5',   'centos-8.5',      65),
+  (217,'Alpine Linux','3.0',  'alpine-3.0',     300),
+  (218,'Alpine Linux','3.1',  'alpine-3.1',     301),
+  (219,'Alpine Linux','3.2',  'alpine-3.2',     302),
+  (220,'Alpine Linux','3.3',  'alpine-3.3',     303),
+  (221,'Alpine Linux','3.4',  'alpine-3.4',     304),
+  (222,'Alpine Linux','3.5',  'alpine-3.5',     305),
+  (223,'Alpine Linux','3.6',  'alpine-3.6',     306),
+  (224,'Alpine Linux','3.7',  'alpine-3.7',     307),
+  (225,'Alpine Linux','3.8',  'alpine-3.8',     308),
+  (226,'Alpine Linux','3.9',  'alpine-3.9',     309),
+  (227,'Alpine Linux','3.10', 'alpine-3.10',    310),
+  (228,'Alpine Linux','3.11', 'alpine-3.11',    311),
+  (229,'Alpine Linux','3.12', 'alpine-3.12',    312),
+  (230,'Alpine Linux','3.13', 'alpine-3.13',    313),
+  (231,'Alpine Linux','3.14', 'alpine-3.14',    314),
+  (232,'Alpine Linux','3.15', 'alpine-3.15',    315);
 
 
 -- Removes any path components and compression extensions from the filename.
