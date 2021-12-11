@@ -3,8 +3,8 @@ use std::io::Result;
 use regex::Regex;
 use postgres;
 
-use open;
-use pkg;
+use crate::open;
+use crate::pkg;
 
 
 // Sync a FreeBSD <= 9.2 package respository.

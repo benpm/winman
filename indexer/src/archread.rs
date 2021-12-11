@@ -1,7 +1,7 @@
 use std::io::Result;
 use std::collections::HashMap;
 
-use archive::{walk,ArchiveEntry,FileType};
+use crate::archive::{walk,ArchiveEntry,FileType};
 
 /* I had hoped that reading man pages from an archive would just be a simple:
  *
@@ -121,7 +121,7 @@ impl FileList {
             links: Vec::new(),
         };
 
-        try!(walk(ent, |mut e| {
+        walk(ent, |mut e| {
             let path = match e.path() {
                 Some(x) => x.to_string(),
                 None => { warn!("Invalid UTF-8 filename in archive"); return Ok(true) }
@@ -144,7 +144,7 @@ impl FileList {
                         EntryType::Hardlink
                     } else if interest_cb(&path) {
                         let pathv = [&path as &str];
-                        try!(file_cb(&pathv[..], &mut e));
+                        file_cb(&pathv[..], &mut e)?;
                         EntryType::Handled
                     } else {
                         EntryType::Regular
@@ -157,7 +157,7 @@ impl FileList {
                             let opath = ocomp.join("/");
                             if interest_cb(&opath) {
                                 let pathv = [&opath as &str];
-                                try!(file_cb(&pathv[..], &mut e));
+                                file_cb(&pathv[..], &mut e)?;
                                 *fl.seen.get_mut(&opath).unwrap() = EntryType::Handled;
                             }
                         }
@@ -173,7 +173,7 @@ impl FileList {
 
             fl.seen.insert(path, et);
             Ok(true)
-        }));
+        })?;
         Ok(fl)
     }
 
@@ -301,7 +301,7 @@ impl MissedFiles {
         walk(ent, |mut e| {
             if let Some(f) = e.path().and_then(|p| self.0.remove(p)) {
                 let v: Vec<&str> = f.iter().map(|x| x as &str).collect();
-                try!(file_cb(&v, &mut e))
+                file_cb(&v, &mut e)?
             }
             Ok(self.0.len() > 0)
         })

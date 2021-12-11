@@ -1,6 +1,5 @@
 use std::str;
 use std::ptr;
-use std::error::Error as ErrorTrait;
 use std::io::{Result,Error,Read};
 use std::ffi::{CStr,CString};
 
@@ -23,7 +22,7 @@ use libarchive3_sys::ffi;
 
 pub struct Archive<'a> {
     a: *mut ffi::Struct_archive,
-    rd: &'a mut Read,
+    rd: &'a mut dyn Read,
     buf: Vec<u8>,
     err: Option<Error>,
     eof: bool,
@@ -61,7 +60,7 @@ unsafe extern "C" fn archive_read_cb(_: *mut ffi::Struct_archive, data: *mut c_v
     match arch.rd.read(&mut arch.buf[..]) {
         Ok(s) => s as ssize_t,
         Err(e) => {
-            let desc = CString::new(e.description()).unwrap();
+            let desc = CString::new(e.to_string()).unwrap();
             let fmt = CString::new("%s").unwrap();
             ffi::archive_set_error(arch.a, e.raw_os_error().unwrap_or(0), fmt.as_ptr(), desc.as_ptr());
             arch.err = Some(e);
@@ -72,7 +71,7 @@ unsafe extern "C" fn archive_read_cb(_: *mut ffi::Struct_archive, data: *mut c_v
 
 
 impl<'a> Archive<'a> {
-    fn new(rd: &mut Read, a: *mut ffi::Struct_archive) -> Result<Box<Archive>> {
+    fn new(rd: &mut dyn Read, a: *mut ffi::Struct_archive) -> Result<Box<Archive>> {
         let bufsize = 64*1024;
         let mut buf = Vec::with_capacity(bufsize);
         unsafe { buf.set_len(bufsize) };
@@ -131,17 +130,17 @@ impl<'a> Archive<'a> {
         }
     }
 
-    pub fn open_archive(rd: &mut Read) -> Result<Option<ArchiveEntry>> {
+    pub fn open_archive(rd: &mut dyn Read) -> Result<Option<ArchiveEntry>> {
         let a  = unsafe {
             let a = ffi::archive_read_new();
             ffi::archive_read_support_filter_all(a);
             ffi::archive_read_support_format_all(a);
             a
         };
-        try!(Self::new(rd, a)).entry()
+        Self::new(rd, a)?.entry()
     }
 
-    pub fn open_raw(rd: &mut Read) -> Result<RawEntry> {
+    pub fn open_raw(rd: &mut dyn Read) -> Result<RawEntry> {
         let a  = unsafe {
             let a = ffi::archive_read_new();
             ffi::archive_read_support_filter_all(a);
@@ -149,7 +148,7 @@ impl<'a> Archive<'a> {
             ffi::archive_read_support_format_empty(a);
             a
         };
-        let mut a = try!(Self::new(rd, a));
+        let mut a = Self::new(rd, a)?;
         let mut e: *mut ffi::Struct_archive_entry = ptr::null_mut();
         let res = unsafe { ffi::archive_read_next_header(a.a, &mut e) };
         match res {
@@ -282,10 +281,10 @@ pub fn walk<F>(ent: Option<ArchiveEntry>, mut cb: F) -> Result<()>
 {
     let mut ent = ent;
     while let Some(mut e) = ent {
-        if !try!(cb(&mut e)) {
+        if !cb(&mut e)? {
             break;
         }
-        ent = try!(e.next());
+        ent = e.next()?;
     }
     Ok(())
 }

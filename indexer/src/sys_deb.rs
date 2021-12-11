@@ -5,10 +5,10 @@ use postgres;
 use regex;
 use regex::bytes::Regex;
 
-use man;
-use pkg;
-use open;
-use archive;
+use crate::man;
+use crate::pkg;
+use crate::open;
+use crate::archive;
 
 // Reference: https://wiki.debian.org/RepositoryFormat
 

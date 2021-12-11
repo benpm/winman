@@ -8,7 +8,7 @@ use encoding::{all,EncodingRef};
 use encoding::label::encoding_from_whatwg_label;
 use ring::digest;
 
-use archive::Archive;
+use crate::archive::Archive;
 
 // Anything larger than this just isn't a man page. I hope.
 const MAX_MAN_SIZE: u64 = 20*1024*1024;
@@ -195,10 +195,10 @@ fn codec_from_path(path: &str) -> Option<EncodingRef> {
 
 
 // Decompresses / decodes a man page and returns its SHA-1 hash, encoding name, and UTF-8 contents.
-pub fn decode(paths: &[&str], ent: &mut Read) -> io::Result<(digest::Digest,&'static str,String)> {
-    let mut decomp = try!(Archive::open_raw(ent)).take(MAX_MAN_SIZE+1);
+pub fn decode(paths: &[&str], ent: &mut dyn Read) -> io::Result<(digest::Digest,&'static str,String)> {
+    let mut decomp = Archive::open_raw(ent)?.take(MAX_MAN_SIZE+1);
     let mut data = Vec::new();
-    try!(decomp.read_to_end(&mut data));
+    decomp.read_to_end(&mut data)?;
 
     if let Some(e) = validate(&data) {
         return Err(io::Error::new(io::ErrorKind::InvalidData, e));
@@ -301,6 +301,6 @@ fn test_decode_zh() {
     assert_eq!(dig.as_ref(), &filehash[..]);
     assert_eq!(enc, "gbk");
 
-    let utf8dig = digest::digest(&digest::SHA1, s.as_bytes());
+    let utf8dig = digest::digest(&digest::SHA1_FOR_LEGACY_USE_ONLY, s.as_bytes());
     assert_eq!(utf8dig.as_ref(), &utf8hash[..]);
 }

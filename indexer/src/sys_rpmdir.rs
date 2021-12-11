@@ -2,8 +2,8 @@ use std::io::Result;
 use regex::Regex;
 use postgres;
 
-use open;
-use pkg;
+use crate::open;
+use crate::pkg;
 
 pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror: &str) -> Result<()> {
     let pkgs : Vec<String> = open::Path{path: mirror, cache: true, canbelocal: false}

@@ -3,10 +3,10 @@ use std::io::{Error,ErrorKind,Read};
 use postgres;
 use chrono::NaiveDateTime;
 
-use open;
-use archread;
-use man;
-use archive::{Format,Archive,ArchiveEntry};
+use crate::open;
+use crate::archread;
+use crate::man;
+use crate::archive::{Format,Archive,ArchiveEntry};
 
 pub static mut DRY_RUN: bool = false;
 
@@ -107,7 +107,7 @@ fn insert_man_row<T: postgres::GenericClient>(tr: &mut T, verid: i32, path: &str
 }
 
 
-fn insert_man<T: postgres::GenericClient>(tr: &mut T, verid: i32, paths: &[&str], ent: &mut Read) {
+fn insert_man<T: postgres::GenericClient>(tr: &mut T, verid: i32, paths: &[&str], ent: &mut dyn Read) {
     let (dig, enc, mut cont) = match man::decode(paths, ent) {
         Err(e) => { error!("Error decoding {}: {}", paths[0], e); return },
         Ok(x) => x,

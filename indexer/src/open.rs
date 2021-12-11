@@ -19,21 +19,20 @@ pub struct Path<'a> {
 }
 
 
-fn fetch(url: &str) -> Result<Box<Read>> {
-    let res = try!(ureq::get(url)
+fn fetch(url: &str) -> Result<Box<dyn Read>> {
+    let res = ureq::get(url)
         .set("User-Agent", "Man page crawler (info@manned.org; https://manned.org/)")
         .call()
-        .map_err(|e| Error::new(ErrorKind::Other, format!("Ureq: {}", e)))
-    );
+        .map_err(|e| Error::new(ErrorKind::Other, format!("Ureq: {}", e)))?;
     if res.status() != 200 {
         return Err(Error::new(ErrorKind::Other, format!("HTTP: {}", res.status()) ));
     }
-    Ok(Box::new(res.into_reader()) as Box<Read>)
+    Ok(Box::new(res.into_reader()) as Box<dyn Read>)
 }
 
 
-fn file(path: &str) -> Result<Box<Read>> {
-    Ok(Box::new(try!(File::open(path))) as Box<Read>)
+fn file(path: &str) -> Result<Box<dyn Read>> {
+    Ok(Box::new(File::open(path)?) as Box<dyn Read>)
 }
 
 
@@ -51,7 +50,7 @@ pub fn clear_cache() -> Result<()> {
 
 
 impl<'a> Path<'a> {
-    pub fn open(&self) -> Result<Box<Read>> {
+    pub fn open(&self) -> Result<Box<dyn Read>> {
         if self.path.starts_with("http://") || self.path.starts_with("https://") {
             if self.cache {
                 let hash = digest::digest(&digest::SHA256, self.path.as_bytes())
@@ -63,9 +62,9 @@ impl<'a> Path<'a> {
                     return Ok(f);
                 }
                 {
-                    let mut rd = try!(fetch(self.path));
-                    let mut wr = try!(File::create(&cfn));
-                    try!(copy(&mut rd, &mut wr));
+                    let mut rd = fetch(self.path)?;
+                    let mut wr = File::create(&cfn)?;
+                    copy(&mut rd, &mut wr)?;
                 }
                 file(&cfn)
 

@@ -1,17 +1,6 @@
 #[macro_use] extern crate log;
 #[macro_use] extern crate lazy_static;
 #[macro_use] extern crate clap;
-extern crate env_logger;
-extern crate regex;
-extern crate libarchive3_sys;
-extern crate libc;
-extern crate ring;
-extern crate encoding;
-extern crate postgres;
-extern crate ureq;
-extern crate chrono;
-extern crate quick_xml;
-extern crate percent_encoding;
 
 mod archive;
 mod archread;

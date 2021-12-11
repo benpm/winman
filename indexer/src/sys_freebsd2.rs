@@ -3,9 +3,9 @@ use regex::bytes::Regex;
 use std::str;
 use postgres;
 
-use open;
-use pkg;
-use archive::{Archive,ArchiveEntry};
+use crate::open;
+use crate::pkg;
+use crate::archive::{Archive,ArchiveEntry};
 
 
 fn getpkgsite(mut ent: Option<ArchiveEntry>) -> Result<ArchiveEntry> {
