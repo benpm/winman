@@ -459,24 +459,3 @@ function dsResults(hr, obj) {
       'locations')));
   })();
 })();
-
-
-
-
-// The "more..." links on the homepage.
-(function(){
-  var sys = byId('systems');
-  if(!sys)
-    return;
-  var f = function() {
-    var l = byName(this.parentNode, 'a');
-    var show = hasClass(l[3], 'hidden');
-    for(var i=3; i<l.length-1; i++)
-      setClass(l[i], 'hidden', !show);
-    setText(this, show ? '...less' : 'more...');
-    return false
-  };
-  var l = byClass(sys, 'a', 'more');
-  for(var i=0; i<l.length; i++)
-    l[i].onclick = f;
-})();
