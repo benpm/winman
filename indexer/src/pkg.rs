@@ -51,10 +51,14 @@ pub struct PkgOpt<'a> {
 fn insert_pkg(tr: &mut postgres::Transaction, opt: &PkgOpt) -> Option<i32> {
     let pkginfo = format!("sys {} / {} / {} - {} @ {:?} @ {}", opt.sys, opt.cat, opt.pkg, opt.ver, opt.date, opt.file.path);
 
-    // The ON CONFLICT .. DO UPDATE is used instead of DO NOTHING because in that case the
-    // RETURNING clause wouldn't give us a package id.
-    let q = "INSERT INTO packages (system, category, name) VALUES($1, $2, $3)
-        ON CONFLICT ON CONSTRAINT packages_system_name_category_key DO UPDATE SET name=$3 RETURNING id";
+    // Use a custom CTE-based insert-or-update. Using an INSERT with an ON CONFLICT clause would be
+    // easier, but has the downside of allocating a new package id even if one already exists.
+    // The separate UPDATE query makes sure to unflag the package as dead while not causing any
+    // database writes when the row's already fine.
+    let q = "WITH p(id) AS (SELECT id FROM packages WHERE system = $1 AND category = $2 AND name = $3),
+                  u     AS (UPDATE packages SET dead = FALSE FROM p WHERE packages.id = p.id AND dead),
+                  i(id) AS (INSERT INTO packages (system, category, name) SELECT $1, $2, $3 WHERE NOT EXISTS(SELECT 1 FROM p) RETURNING id)
+             SELECT id FROM p UNION SELECT id FROM i";
     let pkgid: i32 = match tr.query_one(q, &[&opt.sys, &opt.cat, &opt.pkg]) {
         Err(e) => {
             error!("Can't insert package in database: {}", e);

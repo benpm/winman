@@ -1,5 +1,6 @@
 use std::str::FromStr;
 use std::io::{Read,BufRead,BufReader,Result};
+use std::collections::HashSet;
 use regex::Regex;
 use chrono::NaiveDateTime;
 use postgres;
@@ -91,6 +92,7 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, repo
 
     let mut hasman = false;
     let mut meta = None;
+    let mut allpkgs = HashSet::new();
     let r = archive::walk(ent, |x| {
         if x.filetype() == archive::FileType::Directory {
             hasman = false;
@@ -120,6 +122,7 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, repo
                     canbelocal: false,
                 },
             });
+            allpkgs.insert(m.name.into_boxed_str());
         }
 
         Ok(true)
@@ -127,5 +130,31 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, repo
 
     if let Err(e) = r {
         error!("Error reading package index: {}", e);
+    }
+    mark_dead(pg, sys, repo, allpkgs);
+}
+
+fn mark_dead<T: postgres::GenericClient>(pg: &mut T, sys: i32, repo: &str, pkgs: HashSet<Box<str>>) {
+    let mut dead = Vec::new();
+    for row in pg.query("SELECT id, name FROM packages WHERE system = $1 AND category = $2 AND NOT dead", &[&sys,&repo]).unwrap() {
+        let id: i32 = row.get(0);
+        let name: &str = row.get(1);
+        if !pkgs.contains(name) {
+            info!("Package not available in database anymore, marking dead; sys {} / {} / pkg {} ({})", sys, repo, id, name);
+            dead.push(id);
+        }
+    }
+    if dead.is_empty() {
+        return;
+    }
+
+    let mut tr = pg.transaction().unwrap();
+    let q = tr.prepare("UPDATE packages SET dead = TRUE WHERE id = $1").unwrap();
+    for id in dead {
+        tr.execute(&q, &[&id]).unwrap();
+    }
+
+    if let Err(e) = tr.commit() {
+        error!("Error finishing transaction: {}", e);
     }
 }
