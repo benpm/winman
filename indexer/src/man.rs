@@ -27,7 +27,7 @@ pub fn parse_path(path: &str) -> Option<(&str, &str, &str)> {
             /man[a-z0-9]/      # Subdir
             ([^/]+?)           # Man page name (non-greedy)
             \. ([^/\.]+)       # Section
-            (?: \. (?: gz|lzma|bz2|xz ))* $  # Any number of compression extensions
+            (?: \. (?: gz|lzma|bz2|xz|zst ))* $  # Any number of compression extensions
         ").unwrap();
     }
 
