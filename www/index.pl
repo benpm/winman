@@ -365,7 +365,7 @@ TUWF::get '/info/about' => sub {
      render them in (mostly) the same way as they are displayed in your terminal.
     </p><p>
      This website is <a href="https://code.blicky.net/yorhel/manned">open
-     source</a> (MIT licensed) and written in a combination of Perl and Rust.
+     source</a> (AGPL licensed) and written in a combination of Perl and Rust.
      The entire PostgreSQL database is available
      <a href="#database-download">for download</a>.
     </p>
