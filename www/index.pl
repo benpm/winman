@@ -304,12 +304,12 @@ TUWF::get '/' => sub {
                 my $img = $sys->[0]{short} =~ s/^(.+)-.+$/$1/r;
                 if(@$sys == 1) {
                     a_ href => "/pkg/$sys->[0]{short}", sub {
-                        img_ src => "images/$img.png";
+                        img_ width => 50, height => 50, src => "images/$img.png";
                         b_ $sys->[0]{name};
                     };
                     return;
                 }
-                img_ src => "images/$img.png";
+                img_ width => 50, height => 50, src => "images/$img.png";
                 div_ sub {
                     b_ $sys->[0]{name};
                     for(reverse @$sys) {
