@@ -3,7 +3,7 @@
 . ./common.sh
 
 AMIRROR=http://archives.fedoraproject.org/pub/archive/fedora/linux/
-CMIRROR=http://ftp.nluug.nl/pub/os/Linux/distr/fedora/linux/
+CMIRROR=http://mirror.nl.leaseweb.net/fedora/linux/
 
 
 # Fedora 7+ is pretty regular
