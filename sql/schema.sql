@@ -103,7 +103,7 @@ $$ LANGUAGE SQL IMMUTABLE;
 
 
 CREATE OR REPLACE FUNCTION is_english_locale(locale text) RETURNS bool AS $$
-  SELECT locale IS NULL OR locale LIKE 'en%';
+  SELECT locale IS NULL OR locale = '' OR locale LIKE 'en%';
 $$ IMMUTABLE LANGUAGE SQL;
 
 
