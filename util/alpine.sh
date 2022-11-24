@@ -9,7 +9,7 @@ alp() {
     alp_repositories="$2"
 
     for repository in $alp_repositories; do
-        index alpine --sys alpine-"$alp_version" --mirror ${MIRROR}v"$alp_version" --repo "$repository"
+        index alpine --sys "alpine-$alp_version" --mirror "${MIRROR}v$alp_version" --repo "$repository"
     done
 }
 
