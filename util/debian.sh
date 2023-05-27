@@ -85,9 +85,9 @@ case "$1" in
         $0 squeeze
         $0 wheezy
         $0 jessie
+        $0 stretch
         ;;
     current)
-        $0 stretch
         $0 buster
         $0 bullseye
         $0 bookworm
