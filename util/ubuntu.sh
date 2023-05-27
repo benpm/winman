@@ -137,6 +137,9 @@ case $1 in
     kinetic)
         stdrepo kinetic $CMIRROR amd64
         ;;
+    lunar)
+        stdrepo lunar $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary

@@ -185,7 +185,7 @@ case "$1" in
         ;;
     current)
         $0 37
-        #$0 38
+        $0 38
         ;;
     all)
         $0 old
