@@ -140,6 +140,9 @@ case $1 in
     lunar)
         stdrepo lunar $CMIRROR amd64
         ;;
+    mantic)
+        stdrepo mantic $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -174,12 +177,14 @@ case $1 in
         $0 groovy
         $0 hirsute
         $0 impish
+        $0 kinetic
         ;;
     current)
         $0 bionic   # until 2028-04
         $0 focal    # until 2030-04
         $0 jammy    # until 2032-04
-        $0 kinetic  # until 2023-07
+        $0 lunar    # until 2024-01
+        $0 mantic   # until 2024-07
         ;;
     all)
         $0 old
