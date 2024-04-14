@@ -811,6 +811,12 @@ sub man_page {
         return;
     }
 
+    # Prefix links to other man pages with the current system, to ensure we
+    # grab the most relevant man page.
+    # XXX: This is a hack, prefixing is better done directly in ManUtils.
+    my $sys = sysbyid->{$man->{system}}{short};
+    $fmt =~ s{<a href="/}{<a href="/man/$sys/}g;
+
     my @toc;
     $fmt =~ s{\n<b>([^<\n]+?)<\/b>\n}{
         push @toc, $1;
