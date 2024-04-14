@@ -545,7 +545,7 @@ TUWF::get '/info/about' => sub {
      <a href="/curl">curl's -C</a>.
      <br /><br />
      The database schema is "documented" at <a
-     href="https://code.blicky.net/yorhel/manned/src/branch/master/sql/schema.sql">schema.sql</a>
+     href="https://code.blicky.net/yorhel/manned/src/branch/master/schema.sql">schema.sql</a>
      in the git repo. Keep in mind that these dumps don't constitute a stable
      API and, while this won't happen frequently, incompatible schema changes
      or Postgres major version bumps will occassionally occur.
