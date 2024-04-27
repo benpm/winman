@@ -4,6 +4,7 @@ use v5.26;
 use warnings;
 use TUWF ':html5_', ':xml';
 use POSIX 'ceil';
+use List::Util 'uniq', 'min';
 use SQL::Interp 'sql', 'sql_interp';
 use Time::Local 'timegm';
 
@@ -842,7 +843,6 @@ sub man_page {
 
     framework_ title => $man->{name}, mainclass => 'manpage', sub {
         man_nav_ $man, $url, \@toc, \@htmllang;
-        # TODO: Replace the 'versions' and 'locations' functionality with non-JS alternatives.
         div_ id => 'manbuttons', sub {
             h1_ $man->{name};
             ul_ 'data-hash' => $content->{hash},
@@ -853,6 +853,7 @@ sub man_page {
              sub {
                 li_ sub { a_ href => $url->set(fmt => 'raw'), 'source' };
                 li_ sub { a_ href => $url->set(system => sysbyid->{$man->{system}}{short}, category => undef, shorthash => shorthash_to_hex $man->{shorthash}), 'permalink' };
+                li_ sub { a_ href => "/loc/$content->{hash}", 'locations' };
             }
         };
         div_ id => 'manres', class => 'hidden', '';
@@ -1079,6 +1080,89 @@ TUWF::get qr{/sysredir/([^/]+)} => sub { tuwf->resRedirect('/man/'.(tuwf->reqGet
 # still uses this URL format, but it was supported at some point, so let's keep
 # it around.
 TUWF::get qr{/lang/([^/]+)/([^/]+)} => sub { tuwf->resRedirect('/man.'.tuwf->capture(1).'/'.tuwf->capture(2), 'temp') };
+
+
+TUWF::get qr{/loc/([a-fA-F0-9]{40})}, sub {
+    my $hash = tuwf->capture(1);
+
+    # There are a few files that have been duplicated far too many times for
+    # this page to be very useful. Add some limits to make sure the page at
+    # least manages to load something.
+    my $maxlisting = 30_000;
+    my $maxpersys = 500;
+
+    my $l = tuwf->dbAlli('
+        SELECT p.system, p.category, p.name AS package, v.version, f.filename, f.shorthash, m.name, m.section
+          FROM files f
+          JOIN mans m ON m.id = f.man
+          JOIN package_versions v ON v.id = f.pkgver
+          JOIN packages p ON p.id = v.package
+         WHERE f.content = (SELECT id FROM contents WHERE hash = decode(', \$hash, ", 'hex'))
+         ORDER BY p.system DESC, p.name, v.released DESC, f.filename
+         LIMIT ", \$maxlisting
+    );
+    return tuwf->resNotFound() if !@$l;
+
+    my %sys;
+    push $sys{ sysbyid->{$_->{system}}{name} }->@*, $_ for @$l;
+
+    my @mans = uniq sort map "$_->{name}($_->{section})", @$l;
+
+    framework_ title => 'Locations for '.join(', ', @mans), mainclass => 'locpage', sub {
+        h1_ 'Locations of this man page';
+        p_ sub {
+            txt_ 'Listing all man pages identified by SHA1 ';
+            code_ $hash;
+            txt_ '.';
+            if (@$l >= $maxlisting) {
+                br_;
+                b_ sprintf 'WARNING: This file has more than %d locations, the list below is incomplete.', $maxlisting;
+            }
+            br_;
+            br_;
+            txt_ 'Included man pages: ';
+            for (0..$#mans) {
+                txt_ ', ' if $_ > 0;
+                a_ href => "/man.".lc(substr($hash,0,8))."/".($mans[$_] =~ s/\(/./r =~ s/\)//r), $mans[$_];
+            }
+            txt_ '.';
+            if (keys %sys > 1) {
+                br_;
+                br_;
+                txt_ 'System index: ';
+                my @sys = sort keys %sys;
+                for (0..$#sys) {
+                    txt_ ', ' if $_ > 0;
+                    a_ href => "#$sys[$_]", $sys[$_];
+                }
+                txt_ '.';
+            }
+        };
+
+        for my $sysname (sort keys %sys) {
+            h2_ sub { a_ href => "#$sysname", id => "$sysname", $sysname };
+            table_ sub {
+                thead_ sub { tr_ sub {
+                    td_ 'Release' if sysbyid->{$sys{$sysname}[0]{system}}{release};
+                    td_ 'Package';
+                    td_ 'Path';
+                }};
+                tr_ sub {
+                    my $sys = sysbyid->{$_->{system}};
+                    td_ sub {
+                        txt_ $sys->{release};
+                    } if $sys->{release};
+                    td_ sub {
+                        a_ href => "/pkg/$sys->{short}/$_->{category}/$_->{package}/$_->{version}", $_->{package}.'-'.$_->{version};
+                        small_ ' '.$_->{category};
+                    };
+                    td_ $_->{filename};
+                } for @{$sys{$sysname}}[0..min $maxpersys, $#{$sys{$sysname}}];
+            };
+            small_ sprintf 'List truncated to the first %d results out of %d.', $maxpersys, scalar $sys{$sysname}->@* if $sys{$sysname}->@* > 500;
+        }
+    };
+};
 
 
 TUWF::get '/json/tree.json' => sub {

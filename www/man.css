@@ -15,6 +15,7 @@ input { font-size: 0.9em; padding: 1px 2px }
 code { font-family: "Lucida Console", Monospace; font-size: 12px; background-color: #f0f8ff; padding: 1px }
 small { color: #aaa }
 .hidden { display: none!important; }
+thead td { font-weight: bold }
 
 header { border-bottom: 3px dotted #ccc; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap }
 header a { font: 24px "Arial", serif; font-weight: bold }
@@ -88,6 +89,9 @@ main.thin { max-width: 700px; margin: 0 auto }
 .manpage nav form { margin: 0 0 10px 0 }
 .manpage nav select { width: 200px }
 .manpage nav input { width: 40px }
+
+.locpage tr td { padding: 2px 7px }
+.locpage tbody tr td:last-child { font-size: 12px }
 
 
 pre { margin: 10px 0 0 0 }

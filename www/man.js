@@ -445,17 +445,12 @@ function dsResults(hr, obj) {
     var section = ul.getAttribute('data-section');
     var locale = ul.getAttribute('data-locale');
 
-    ul.appendChild(tag('li', ul.getAttribute('data-hasversions') > 0
+    ul.insertBefore(tag('li', ul.getAttribute('data-hasversions') > 0
       ? tag('a', {href:'#', onclick: buttonclick,
           'data-url': '/json/tree.json?name='+name+';section='+section+';locale='+locale+';cur='+hash,
           'data-p': 'Different versions of this manual page are available.'},
           'versions')
       : tag('i', 'versions')
-    ));
-
-    ul.appendChild(tag('li', tag('a', {href:'#', onclick: buttonclick,
-      'data-url': '/json/tree.json?hash='+hash,
-      'data-p': 'This manual page was found in the following locations.'},
-      'locations')));
+    ), ul.childNodes[ul.childNodes.length-1]);
   })();
 })();
