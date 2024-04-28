@@ -49,7 +49,6 @@ fn get_contents(f: Option<open::Path>) -> Result<HashSet<String>> {
 #[derive(Default)]
 struct Pkg {
     name: Option<String>,
-    section: Option<String>,
     arch: Option<String>,
     version: Option<String>,
     filename: Option<String>,
@@ -61,7 +60,6 @@ fn handlepkg<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, man
     if manpkgs.len() > 0 && !manpkgs.contains(name) {
         return
     }
-    let section  = match pkg.section  { Some(ref x) => x, None => { error!("Package {} has no section",  name); return } };
     let version  = match pkg.version  { Some(ref x) => x, None => { error!("Package {} has no version",  name); return } };
     let filename = match pkg.filename { Some(ref x) => x, None => { error!("Package {} has no filename", name); return } };
 
@@ -80,7 +78,6 @@ fn handlepkg<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, man
     pkg::pkg(pg, pkg::PkgOpt{
         force: false,
         sys: sys,
-        cat: &section,
         pkg: &name,
         ver: &version,
         date: pkg::Date::Deb,
@@ -128,7 +125,6 @@ pub fn sync<T: postgres::GenericClient >(pg: &mut T, sys: i32, mirror: &str, con
             // Use case-insensitive matching, older package archives used lowercase keys
             match str::from_utf8(&cap[1]).unwrap().to_lowercase().as_ref() {
                 "package" => pkg.name = Some(val.to_string()),
-                "section" => pkg.section = Some(val.to_string()),
                 "version" => pkg.version = Some(val.to_string()),
                 "architecture" => pkg.arch = Some(val.to_string()),
                 "filename" => pkg.filename = Some(val.to_string()),

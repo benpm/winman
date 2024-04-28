@@ -15,7 +15,7 @@ index_base() {
     local mirror=${4:-$CMIRROR}
     local arch=${5:-amd64}
     for pkg in comp games man text xbase xcomp xserver; do
-        index pkg --sys netbsd-$ver --cat base --pkg $pkg --ver $ver --date $date "${mirror}NetBSD-$ver/$arch/binary/sets/$pkg.$ext"
+        index pkg --sys netbsd-$ver --pkg $pkg --ver $ver --date $date "${mirror}NetBSD-$ver/$arch/binary/sets/$pkg.$ext"
     done
 }
 

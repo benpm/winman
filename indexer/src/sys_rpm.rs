@@ -156,7 +156,7 @@ fn repomd(url: String) -> Result<(String,String),Box<dyn Error>> {
 }
 
 
-pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror: &str) -> Result<(),Box<dyn Error>> {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str) -> Result<(),Box<dyn Error>> {
     let(primary, filelists) = repomd(format!("{}repodata/repomd.xml", mirror))?;
 
     let mut pkgswithman = HashSet::new();
@@ -172,7 +172,6 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror:
             pkg::pkg(pg, pkg::PkgOpt{
                 force: false,
                 sys: sys,
-                cat: cat,
                 pkg: &name,
                 ver: &pkg.ver.unwrap(),
                 date: pkg::Date::Known(&date),

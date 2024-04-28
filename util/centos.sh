@@ -9,23 +9,23 @@ SMIRROR=http://mirror.transip.net/centos-stream/
 # Centos 3.1 - 3.6 (doesn't have useful repo metadata)
 centa() {
     local VER=$1
-    index rpmdir --sys centos-$VER --cat os      --mirror "$VMIRROR$VER/os/i386/RedHat/RPMS/"
-    index rpmdir --sys centos-$VER --cat os      --mirror "$VMIRROR$VER/updates/i386/RPMS/"
-    index rpmdir --sys centos-$VER --cat extras  --mirror "$VMIRROR$VER/extras/i386/RPMS/"
-    index rpmdir --sys centos-$VER --cat addons  --mirror "$VMIRROR$VER/addons/i386/RPMS/"
-    index rpmdir --sys centos-$VER --cat contrib --mirror "$VMIRROR$VER/contrib/i386/RPMS/"
+    index rpmdir --sys centos-$VER --mirror "$VMIRROR$VER/os/i386/RedHat/RPMS/"
+    index rpmdir --sys centos-$VER --mirror "$VMIRROR$VER/updates/i386/RPMS/"
+    index rpmdir --sys centos-$VER --mirror "$VMIRROR$VER/extras/i386/RPMS/"
+    index rpmdir --sys centos-$VER --mirror "$VMIRROR$VER/addons/i386/RPMS/"
+    index rpmdir --sys centos-$VER --mirror "$VMIRROR$VER/contrib/i386/RPMS/"
 }
 
 # Centos 3.7+ (same structure, but has more repos and metadata we can use)
 centb() {
     local VER=$1
     local MIR=${2:-$VMIRROR}
-    index rpm --sys centos-$VER --cat os         --mirror "$MIR$VER/os/i386/"
-    index rpm --sys centos-$VER --cat os         --mirror "$MIR$VER/updates/i386/"
-    index rpm --sys centos-$VER --cat extras     --mirror "$MIR$VER/extras/i386/"
-    index rpm --sys centos-$VER --cat addons     --mirror "$MIR$VER/addons/i386/"  # not present in 6.0+
-    index rpm --sys centos-$VER --cat contrib    --mirror "$MIR$VER/contrib/i386/" # not present in some 5.x releases
-    index rpm --sys centos-$VER --cat centosplus --mirror "$MIR$VER/centosplus/i386/"
+    index rpm --sys centos-$VER --mirror "$MIR$VER/os/i386/"
+    index rpm --sys centos-$VER --mirror "$MIR$VER/updates/i386/"
+    index rpm --sys centos-$VER --mirror "$MIR$VER/extras/i386/"
+    index rpm --sys centos-$VER --mirror "$MIR$VER/addons/i386/"  # not present in 6.0+
+    index rpm --sys centos-$VER --mirror "$MIR$VER/contrib/i386/" # not present in some 5.x releases
+    index rpm --sys centos-$VER --mirror "$MIR$VER/centosplus/i386/"
 }
 
 # CentOS 7.0+ (different versioning, using x86_64)
@@ -33,10 +33,10 @@ centc() {
     local VER=$1
     local DIR=$2
     local MIR=${3:-$VMIRROR}
-    index rpm --sys centos-$VER --cat os         --mirror "$MIR$DIR/os/x86_64/"
-    index rpm --sys centos-$VER --cat os         --mirror "$MIR$DIR/updates/x86_64/"
-    index rpm --sys centos-$VER --cat extras     --mirror "$MIR$DIR/extras/x86_64/"
-    index rpm --sys centos-$VER --cat centosplus --mirror "$MIR$DIR/centosplus/x86_64/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/os/x86_64/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/updates/x86_64/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/extras/x86_64/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/centosplus/x86_64/"
 }
 
 # CentOS 8.0+
@@ -44,11 +44,11 @@ centd() {
     local VER=$1
     local DIR=$2
     local MIR=${3:-$VMIRROR}
-    index rpm --sys centos-$VER --cat BaseOS     --mirror "$MIR$DIR/BaseOS/x86_64/os/"
-    index rpm --sys centos-$VER --cat AppStream  --mirror "$MIR$DIR/AppStream/x86_64/os/"
-    index rpm --sys centos-$VER --cat PowerTools --mirror "$MIR$DIR/PowerTools/x86_64/os/"
-    index rpm --sys centos-$VER --cat extras     --mirror "$MIR$DIR/extras/x86_64/os/"
-    index rpm --sys centos-$VER --cat centosplus --mirror "$MIR$DIR/centosplus/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/BaseOS/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/AppStream/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/PowerTools/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/extras/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/centosplus/x86_64/os/"
 }
 
 # CentOS Stream 9+
@@ -56,16 +56,16 @@ cente() {
     local VER=$1
     local DIR=$2
     local MIR=${3:-$VMIRROR}
-    index rpm --sys centos-$VER --cat BaseOS     --mirror "$MIR$DIR/BaseOS/x86_64/os/"
-    index rpm --sys centos-$VER --cat AppStream  --mirror "$MIR$DIR/AppStream/x86_64/os/"
-    index rpm --sys centos-$VER --cat CRB        --mirror "$MIR$DIR/CRB/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/BaseOS/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/AppStream/x86_64/os/"
+    index rpm --sys centos-$VER --mirror "$MIR$DIR/CRB/x86_64/os/"
     # There's also NFV and RT (with lots of overlap) and HighAvailability and ResilientStorage (with lots of overlap).
     # Not sure which of those should be included.
 }
 
 case "$1" in
     2.1)
-        index rpmdir --sys centos-2.1 --cat core --mirror "${VMIRROR}2.1/final/i386/CentOS/RPMS/"
+        index rpmdir --sys centos-2.1 --mirror "${VMIRROR}2.1/final/i386/CentOS/RPMS/"
         ;;
     3.1)
         centa 3.1

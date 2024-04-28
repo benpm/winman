@@ -10,33 +10,33 @@ CMIRROR=http://mirror.nl.leaseweb.net/fedora/linux/
 fedora() { # release arch mirror
     MIR=$AMIRROR
     [ -n "$3" ] && MIR=$3
-    index rpm --sys fedora-$1 --cat everything --mirror "${MIR}releases/$1/Everything/$2/os/"
-    index rpm --sys fedora-$1 --cat everything --mirror "${MIR}updates/$1/$2/"
+    index rpm --sys fedora-$1 --mirror "${MIR}releases/$1/Everything/$2/os/"
+    index rpm --sys fedora-$1 --mirror "${MIR}updates/$1/$2/"
 }
 
 
 case "$1" in
     1)
-        index rpmdir --sys fedora-1 --cat core   --mirror "${AMIRROR}core/1/i386/os/Fedora/RPMS/"
+        index rpmdir --sys fedora-1 --mirror "${AMIRROR}core/1/i386/os/Fedora/RPMS/"
         ;;
     2)
-        index rpm --sys fedora-2 --cat core   --mirror "${AMIRROR}core/2/i386/os/"
+        index rpm --sys fedora-2 --mirror "${AMIRROR}core/2/i386/os/"
         ;;
     3)
-        index rpm --sys fedora-3 --cat core   --mirror "${AMIRROR}core/3/i386/os/"
-        index rpm --sys fedora-3 --cat extras --mirror "${AMIRROR}extras/3/i386/"
+        index rpm --sys fedora-3 --mirror "${AMIRROR}core/3/i386/os/"
+        index rpm --sys fedora-3 --mirror "${AMIRROR}extras/3/i386/"
         ;;
     4)
-        index rpm --sys fedora-4 --cat core   --mirror "${AMIRROR}core/4/i386/os/"
-        index rpm --sys fedora-4 --cat extras --mirror "${AMIRROR}extras/4/i386/"
+        index rpm --sys fedora-4 --mirror "${AMIRROR}core/4/i386/os/"
+        index rpm --sys fedora-4 --mirror "${AMIRROR}extras/4/i386/"
         ;;
     5)
-        index rpm --sys fedora-5 --cat core   --mirror "${AMIRROR}core/5/i386/os/"
-        index rpm --sys fedora-5 --cat extras --mirror "${AMIRROR}extras/5/i386/"
+        index rpm --sys fedora-5 --mirror "${AMIRROR}core/5/i386/os/"
+        index rpm --sys fedora-5 --mirror "${AMIRROR}extras/5/i386/"
         ;;
     6)
-        index rpm --sys fedora-6 --cat core   --mirror "${AMIRROR}core/6/i386/os/"
-        index rpm --sys fedora-6 --cat extras --mirror "${AMIRROR}extras/6/i386/"
+        index rpm --sys fedora-6 --mirror "${AMIRROR}core/6/i386/os/"
+        index rpm --sys fedora-6 --mirror "${AMIRROR}extras/6/i386/"
         ;;
     7)
         fedora 7 i386
@@ -102,56 +102,56 @@ case "$1" in
         fedora 27 x86_64 $CMIRROR
         ;;
     28)
-        index rpm --sys fedora-28 --cat everything --mirror "${CMIRROR}releases/28/Everything/x86_64/os/"
-        index rpm --sys fedora-28 --cat everything --mirror "${CMIRROR}updates/28/Everything/x86_64/"
+        index rpm --sys fedora-28 --mirror "${CMIRROR}releases/28/Everything/x86_64/os/"
+        index rpm --sys fedora-28 --mirror "${CMIRROR}updates/28/Everything/x86_64/"
         ;;
     29)
-        index rpm --sys fedora-29 --cat everything --mirror "${CMIRROR}releases/29/Everything/x86_64/os/"
-        index rpm --sys fedora-29 --cat everything --mirror "${CMIRROR}updates/29/Everything/x86_64/"
+        index rpm --sys fedora-29 --mirror "${CMIRROR}releases/29/Everything/x86_64/os/"
+        index rpm --sys fedora-29 --mirror "${CMIRROR}updates/29/Everything/x86_64/"
         ;;
     30)
-        index rpm --sys fedora-30 --cat everything --mirror "${CMIRROR}releases/30/Everything/x86_64/os/"
-        index rpm --sys fedora-30 --cat everything --mirror "${CMIRROR}updates/30/Everything/x86_64/"
+        index rpm --sys fedora-30 --mirror "${CMIRROR}releases/30/Everything/x86_64/os/"
+        index rpm --sys fedora-30 --mirror "${CMIRROR}updates/30/Everything/x86_64/"
         ;;
     31)
-        index rpm --sys fedora-31 --cat everything --mirror "${CMIRROR}releases/31/Everything/x86_64/os/"
-        index rpm --sys fedora-31 --cat everything --mirror "${CMIRROR}updates/31/Everything/x86_64/"
+        index rpm --sys fedora-31 --mirror "${CMIRROR}releases/31/Everything/x86_64/os/"
+        index rpm --sys fedora-31 --mirror "${CMIRROR}updates/31/Everything/x86_64/"
         ;;
     32)
-        index rpm --sys fedora-32 --cat everything --mirror "${CMIRROR}releases/32/Everything/x86_64/os/"
-        index rpm --sys fedora-32 --cat everything --mirror "${CMIRROR}updates/32/Everything/x86_64/"
+        index rpm --sys fedora-32 --mirror "${CMIRROR}releases/32/Everything/x86_64/os/"
+        index rpm --sys fedora-32 --mirror "${CMIRROR}updates/32/Everything/x86_64/"
         ;;
     33)
-        index rpm --sys fedora-33 --cat everything --mirror "${CMIRROR}releases/33/Everything/x86_64/os/"
-        index rpm --sys fedora-33 --cat everything --mirror "${CMIRROR}updates/33/Everything/x86_64/"
+        index rpm --sys fedora-33 --mirror "${CMIRROR}releases/33/Everything/x86_64/os/"
+        index rpm --sys fedora-33 --mirror "${CMIRROR}updates/33/Everything/x86_64/"
         ;;
     34)
-        index rpm --sys fedora-34 --cat everything --mirror "${CMIRROR}releases/34/Everything/x86_64/os/"
-        index rpm --sys fedora-34 --cat everything --mirror "${CMIRROR}updates/34/Everything/x86_64/"
+        index rpm --sys fedora-34 --mirror "${CMIRROR}releases/34/Everything/x86_64/os/"
+        index rpm --sys fedora-34 --mirror "${CMIRROR}updates/34/Everything/x86_64/"
         ;;
     35)
-        index rpm --sys fedora-35 --cat everything --mirror "${CMIRROR}releases/35/Everything/x86_64/os/"
-        index rpm --sys fedora-35 --cat everything --mirror "${CMIRROR}updates/35/Everything/x86_64/"
+        index rpm --sys fedora-35 --mirror "${CMIRROR}releases/35/Everything/x86_64/os/"
+        index rpm --sys fedora-35 --mirror "${CMIRROR}updates/35/Everything/x86_64/"
         ;;
     36)
-        index rpm --sys fedora-36 --cat everything --mirror "${CMIRROR}releases/36/Everything/x86_64/os/"
-        index rpm --sys fedora-36 --cat everything --mirror "${CMIRROR}updates/36/Everything/x86_64/"
+        index rpm --sys fedora-36 --mirror "${CMIRROR}releases/36/Everything/x86_64/os/"
+        index rpm --sys fedora-36 --mirror "${CMIRROR}updates/36/Everything/x86_64/"
         ;;
     37)
-        index rpm --sys fedora-37 --cat everything --mirror "${CMIRROR}releases/37/Everything/x86_64/os/"
-        index rpm --sys fedora-37 --cat everything --mirror "${CMIRROR}updates/37/Everything/x86_64/"
+        index rpm --sys fedora-37 --mirror "${CMIRROR}releases/37/Everything/x86_64/os/"
+        index rpm --sys fedora-37 --mirror "${CMIRROR}updates/37/Everything/x86_64/"
         ;;
     38)
-        index rpm --sys fedora-38 --cat everything --mirror "${CMIRROR}releases/38/Everything/x86_64/os/"
-        index rpm --sys fedora-38 --cat everything --mirror "${CMIRROR}updates/38/Everything/x86_64/"
+        index rpm --sys fedora-38 --mirror "${CMIRROR}releases/38/Everything/x86_64/os/"
+        index rpm --sys fedora-38 --mirror "${CMIRROR}updates/38/Everything/x86_64/"
         ;;
     39)
-        index rpm --sys fedora-39 --cat everything --mirror "${CMIRROR}releases/39/Everything/x86_64/os/"
-        index rpm --sys fedora-39 --cat everything --mirror "${CMIRROR}updates/39/Everything/x86_64/"
+        index rpm --sys fedora-39 --mirror "${CMIRROR}releases/39/Everything/x86_64/os/"
+        index rpm --sys fedora-39 --mirror "${CMIRROR}updates/39/Everything/x86_64/"
         ;;
     40)
-        index rpm --sys fedora-40 --cat everything --mirror "${CMIRROR}releases/40/Everything/x86_64/os/"
-        index rpm --sys fedora-40 --cat everything --mirror "${CMIRROR}updates/40/Everything/x86_64/"
+        index rpm --sys fedora-40 --mirror "${CMIRROR}releases/40/Everything/x86_64/os/"
+        index rpm --sys fedora-40 --mirror "${CMIRROR}updates/40/Everything/x86_64/"
         ;;
     old)
         $0 1

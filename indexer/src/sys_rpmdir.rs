@@ -5,7 +5,7 @@ use postgres;
 use crate::open;
 use crate::pkg;
 
-pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror: &str) -> Result<()> {
+pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str) -> Result<()> {
     let pkgs : Vec<String> = open::Path{path: mirror, cache: true, canbelocal: false}
         .dirlist()?.into_iter()
         .filter_map(|(n,d)| if d { None } else { Some(n) })
@@ -29,7 +29,6 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, cat: &str, mirror:
         pkg::pkg(pg, pkg::PkgOpt{
             force: false,
             sys: sys,
-            cat: cat,
             pkg: name,
             ver: ver,
             date: pkg::Date::Max,

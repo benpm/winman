@@ -71,7 +71,6 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, arch: &str, mirror
                 pkg::pkg(pg, pkg::PkgOpt{
                     force: false,
                     sys: sys,
-                    cat: &cat,
                     pkg: pkg,
                     ver: ver,
                     date: pkg::Date::Desc,

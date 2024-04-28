@@ -48,7 +48,6 @@ CREATE TABLE encodings (
 CREATE TABLE packages (
   id       SERIAL    PRIMARY KEY,
   system   integer   NOT NULL REFERENCES systems(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  category varchar   NOT NULL,
   name     varchar   NOT NULL,
   -- Whether this package has been seen in the last repository update. This
   -- field is only updated for a few systems that are likely to delete packages
@@ -57,13 +56,13 @@ CREATE TABLE packages (
   -- Packages where the latest version does not have any man pages may also be
   -- marked as dead even if the package is still available in the repos.
   dead     boolean   NOT NULL DEFAULT FALSE,
-  UNIQUE(system, name, category) -- Note the order, lookups on (system,name) are common
+  UNIQUE(system, name)
 );
 
 
 CREATE TABLE package_versions (
   id       SERIAL    PRIMARY KEY,
-  package  integer   NOT NULL REFERENCES packages(id) ON DELETE CASCADE,
+  package  integer   NOT NULL REFERENCES packages(id) ON DELETE CASCADE ON UPDATE CASCADE,
   version  varchar   NOT NULL,
   released date      NOT NULL,
   arch     varchar,
@@ -72,7 +71,7 @@ CREATE TABLE package_versions (
 
 
 CREATE TABLE files (
-  pkgver    integer   NOT NULL REFERENCES package_versions(id) ON DELETE CASCADE,
+  pkgver    integer   NOT NULL REFERENCES package_versions(id) ON DELETE CASCADE ON UPDATE CASCADE,
   man       integer   NOT NULL REFERENCES mans(id),
   content   integer   NOT NULL REFERENCES content(id),
   shorthash integer   NOT NULL, -- cache: hash_to_shorthash(content.hash)

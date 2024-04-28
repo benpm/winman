@@ -35,7 +35,6 @@ fn main() {
             (about: "Index a single package")
             (@arg force: --force "Overwrite existing indexed package")
             (@arg sys: --sys +required +takes_value "System short-name")
-            (@arg cat: --cat +required +takes_value "Package category")
             (@arg pkg: --pkg +required +takes_value "Package name")
             (@arg ver: --ver +required +takes_value "Package version")
             (@arg date: --date +required +takes_value "Package release date")
@@ -75,13 +74,11 @@ fn main() {
         (@subcommand rpmdir =>
             (about: "Index a bare RPM directory")
             (@arg sys: --sys +required +takes_value "System short-name")
-            (@arg cat: --cat +required +takes_value "Category to set for all packages")
             (@arg mirror: --mirror +required +takes_value "Mirror URL")
         )
         (@subcommand rpm =>
             (about: "Index an RPM repository")
             (@arg sys: --sys +required +takes_value "System short-name")
-            (@arg cat: --cat +required +takes_value "Category to set for all packages")
             (@arg mirror: --mirror +required +takes_value "Mirror URL")
         )
     ).get_matches();
@@ -125,7 +122,6 @@ fn main() {
         pkg::pkg(&mut db, pkg::PkgOpt {
             force: matches.is_present("force"),
             sys: sys,
-            cat: matches.value_of("cat").unwrap(),
             pkg: matches.value_of("pkg").unwrap(),
             ver: matches.value_of("ver").unwrap(),
             date: date,
@@ -177,7 +173,6 @@ fn main() {
     if let Some(matches) = arg.subcommand_matches("rpmdir") {
         let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
         sys_rpmdir::sync(&mut db, sys,
-            matches.value_of("cat").unwrap(),
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));
     }
@@ -185,7 +180,6 @@ fn main() {
     if let Some(matches) = arg.subcommand_matches("rpm") {
         let sys = sysbyshort(&mut db, matches.value_of("sys").unwrap());
         sys_rpm::sync(&mut db, sys,
-            matches.value_of("cat").unwrap(),
             matches.value_of("mirror").unwrap()
         ).unwrap_or_else(|e| error!("{}", e));
     }

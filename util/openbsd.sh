@@ -10,7 +10,7 @@ index_base() {
     local date=$2
     local mirror=${3:-$CMIRROR}
     for pkg in base comp game man xbase xserv xshare; do
-        index pkg --sys openbsd-$ver --cat base --pkg $pkg --ver $ver --date $date "${mirror}$ver/amd64/$pkg${ver/./}.tgz"
+        index pkg --sys openbsd-$ver --pkg $pkg --ver $ver --date $date "${mirror}$ver/amd64/$pkg${ver/./}.tgz"
     done
 }
 

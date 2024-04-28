@@ -50,7 +50,6 @@ pub fn read_index<T: postgres::GenericClient, R: Read>(pg: &mut T, sys: i32, mir
             pkg::pkg(pg, pkg::PkgOpt{
                 force: false,
                 sys: sys,
-                cat: repo,
                 pkg: pname,
                 ver: pver,
                 date: builddate.map(pkg::Date::Found).unwrap_or(pkg::Date::Max),

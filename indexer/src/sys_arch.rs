@@ -111,7 +111,6 @@ pub fn sync<T: postgres::GenericClient>(pg: &mut T, sys: i32, mirror: &str, repo
             pkg::pkg(pg, pkg::PkgOpt{
                 force: false,
                 sys: sys,
-                cat: repo,
                 pkg: &m.name,
                 ver: &m.version,
                 date: pkg::Date::Known(&m.date),
