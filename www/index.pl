@@ -602,7 +602,7 @@ TUWF::get '/browse/search' => sub {
     # Redirect if we have an exact match
     my @sectsql = length $sect ? ('AND section =', \$sect) : ();
     my $man = length $name && tuwf->dbRowi('SELECT name, section FROM mans WHERE name =', \$name, @sectsql);
-    return tuwf->resRedirect("/man/$man->{name}.$man->{section}", 'temp') if length $man->{name};
+    return tuwf->resRedirect("/man/$man->{name}".(length $sect ? ".$man->{section}" : ''), 'temp') if length $man->{name};
 
     # Otherwise, do case-insensitive glob search
     my $nameq = escape_like(lc $name) =~ tr/?*/_%/r;
