@@ -56,7 +56,12 @@ CREATE TABLE packages (
   -- Packages where the latest version does not have any man pages may also be
   -- marked as dead even if the package is still available in the repos.
   dead     boolean   NOT NULL DEFAULT FALSE,
-  UNIQUE(system, name)
+  -- Whether this package has at least one man page indexed in the database.
+  -- The indexer uses this table to keep track of which packages it has
+  -- already indexed, but not all packages seen by the indexer have a man page.
+  -- This cache helps the web front-end filter out irrelevant packages faster.
+  c_hasman boolean   NOT NULL DEFAULT FALSE,
+  UNIQUE(system, name) INCLUDE (id, c_hasman, dead)
 );
 
 
