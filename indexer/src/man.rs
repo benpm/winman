@@ -37,7 +37,7 @@ pub fn parse_path(path: &str) -> Option<(&str, &str, &str)> {
     let section = cap.get(3).unwrap().as_str();
 
     // Some weird directories that happen to match the locale
-    if locale.contains("openmpi") || locale.contains("mpich") || locale.contains("mvapich") {
+    if locale.contains("openmpi") || locale.contains("mpich") || locale.contains("mvapich") || locale.starts_with("nodejs") {
         locale = "";
     }
 
@@ -59,6 +59,7 @@ pub fn parse_path(path: &str) -> Option<(&str, &str, &str)> {
         // Some more weird directories that happen to match the locale
         (n, s, "5man") |
         (n, s, "c")    |
+        (n, s, "common") |
         (n, s, "man")  |
         (n, s, "man1") |
         (n, s, "man2") |
