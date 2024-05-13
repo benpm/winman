@@ -226,15 +226,17 @@ fn index_pkg<T: postgres::GenericClient>(tr: &mut T, mut opt: PkgOpt, pkgid: i32
 
 pub fn pkg<T>(conn: &mut T, opt: PkgOpt) where T: postgres::GenericClient {
     let mut tr = conn.transaction().unwrap();
+    let pkg = insert_pkg(&mut tr, &opt);
 
-    let (pkgid,verid) = match insert_pkg(&mut tr, &opt) { Some(x) => x, None => return };
     if unsafe { DRY_RUN } {
         return;
     }
 
-    if let Err(e) = index_pkg(&mut tr, opt, pkgid, verid) {
-        error!("Error reading package: {}", e);
-        return;
+    if let Some((pkgid,verid)) = pkg {
+        if let Err(e) = index_pkg(&mut tr, opt, pkgid, verid) {
+            error!("Error reading package: {}", e);
+            return;
+        }
     }
 
     if let Err(e) = tr.commit() {

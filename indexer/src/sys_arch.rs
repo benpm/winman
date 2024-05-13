@@ -1,6 +1,5 @@
 use std::str::FromStr;
 use std::io::{Read,BufRead,BufReader,Result};
-use std::collections::HashSet;
 use regex::Regex;
 use chrono::NaiveDateTime;
 use postgres;
