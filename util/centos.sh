@@ -302,10 +302,10 @@ case "$1" in
         $0 8.3
         $0 8.4
         $0 8.5
+        $0 8-stream
         ;;
     current)
         $0 7.9  # till 2024-06-30
-        $0 8-stream
         $0 9-stream
         ;;
     all)
