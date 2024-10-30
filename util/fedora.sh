@@ -153,6 +153,10 @@ case "$1" in
         index rpm --sys fedora-40 --mirror "${CMIRROR}releases/40/Everything/x86_64/os/"
         index rpm --sys fedora-40 --mirror "${CMIRROR}updates/40/Everything/x86_64/"
         ;;
+    41)
+        index rpm --sys fedora-41 --mirror "${CMIRROR}releases/41/Everything/x86_64/os/"
+        index rpm --sys fedora-41 --mirror "${CMIRROR}updates/41/Everything/x86_64/"
+        ;;
     old)
         $0 1
         $0 2
@@ -191,11 +195,12 @@ case "$1" in
         $0 35
         $0 36
         $0 37
+        $0 38
         ;;
     current)
-        $0 38
         $0 39
         $0 40
+        $0 41
         ;;
     all)
         $0 old
