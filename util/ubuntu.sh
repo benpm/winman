@@ -185,14 +185,14 @@ case $1 in
         $0 impish
         $0 kinetic
         $0 lunar
+        $0 mantic
         ;;
     current)
         $0 bionic   # until 2028-04
         $0 focal    # until 2030-04
         $0 jammy    # until 2032-04
-        $0 mantic   # until 2024-07
         $0 noble    # until 2034-04
-        #$0 oracular # until 2025-07
+        $0 oracular # until 2025-07
         ;;
     all)
         $0 old
