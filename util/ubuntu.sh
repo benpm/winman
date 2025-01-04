@@ -3,7 +3,7 @@
 . ./common.sh
 
 AMIRROR=http://old-releases.ubuntu.com/ubuntu/
-CMIRROR=http://ftp.nluug.nl/os/Linux/distr/ubuntu/
+CMIRROR=http://nl3.archive.ubuntu.com/ubuntu/
 
 
 # Shortcut for a standard Ubuntu repo, usage:

@@ -244,6 +244,9 @@ case "$1" in
     9-stream)
         cente 9-stream 9-stream $SMIRROR
         ;;
+    10-stream)
+        cente 10-stream 10-stream $SMIRROR
+        ;;
     old)
         $0 2.1
         $0 3.1
@@ -307,6 +310,7 @@ case "$1" in
         ;;
     current)
         $0 9-stream
+        $0 10-stream
         ;;
     all)
         $0 old
