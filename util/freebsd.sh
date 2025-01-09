@@ -666,6 +666,12 @@ case $1 in
         index_core freebsd-14.1 "${MIR}base.txz" core-base 2024-06-04
         index freebsd2 --sys freebsd-14.1 --mirror "$PKG"
         ;;
+    14.2)
+        MIR="${CMIRROR}amd64/14.2-RELEASE/"
+        PKG="${PMIRROR}FreeBSD:14:amd64/release_2/"
+        index_core freebsd-14.2 "${MIR}base.txz" core-base 2024-12-03
+        index freebsd2 --sys freebsd-14.2 --mirror "$PKG"
+        ;;
     old)
         $0 1.0
         $0 2.0.5
@@ -745,5 +751,6 @@ case $1 in
         $0 13.4
         $0 14.0
         $0 14.1
+        $0 14.2
         ;;
 esac

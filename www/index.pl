@@ -31,12 +31,10 @@ TUWF::set(
 
 
 TUWF::hook before => sub {
-    if(tuwf->{_TUWF}{http}) {
-        if(tuwf->resFile("$ROOT/www", tuwf->reqPath)) {
-            tuwf->resHeader('Cache-Control' => 'max-age=31536000');
-            tuwf->done;
-        }
-    }
+      if(tuwf->resFile("$ROOT/www", tuwf->reqPath)) {
+          tuwf->resHeader('Cache-Control' => 'max-age=31536000');
+          tuwf->done;
+      }
 };
 
 
