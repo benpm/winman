@@ -14,7 +14,6 @@ Ironically, documentation about how things work is completely lacking.
 ### Web front-end
 
 - FU
-- AnyEvent
 
 ### Man page indexer
 

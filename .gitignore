@@ -1,7 +1,7 @@
-/lib/ManUtils/*
-!/lib/ManUtils/Build.PL
-!/lib/ManUtils/ManUtils.pm
-!/lib/ManUtils/ManUtils.xs
+/ManUtils/*
+!/ManUtils/Makefile.PL
+!/ManUtils/ManUtils.pm
+!/ManUtils/ManUtils.xs
 indexer/target
 web/target
 util/.config
