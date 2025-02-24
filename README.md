@@ -7,18 +7,14 @@ Ironically, documentation about how things work is completely lacking.
 
 ## Requirements
 
-- perl: A somewhat recent version (no idea which, due to my XS usage)
-- postgresql: Also a somewhat recent version
+- perl: 5.36+
+- postgresql: A somewhat recent version
 - rust: Version who-knows-which
 
 ### Web front-end
 
+- FU
 - AnyEvent
-- DBD::Pg
-- DBI
-- JSON::XS
-- SQL::Interp
-- TUWF
 
 ### Man page indexer
 
