@@ -1,3 +1,4 @@
+*~
 /ManUtils/*
 !/ManUtils/Makefile.PL
 !/ManUtils/ManUtils.pm
