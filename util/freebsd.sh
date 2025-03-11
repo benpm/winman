@@ -654,6 +654,12 @@ case $1 in
         index_core freebsd-13.4 "${MIR}base.txz" core-base 2024-09-17
         index freebsd2 --sys freebsd-13.4 --mirror "$PKG"
         ;;
+    13.5)
+        MIR="${CMIRROR}amd64/13.5-RELEASE/"
+        PKG="${PMIRROR}FreeBSD:13:amd64/release_5/"
+        index_core freebsd-13.5 "${MIR}base.txz" core-base 2025-03-11
+        index freebsd2 --sys freebsd-13.5 --mirror "$PKG"
+        ;;
     14.0)
         MIR="${CMIRROR}amd64/14.0-RELEASE/"
         PKG="${PMIRROR}FreeBSD:14:amd64/release_0/"
@@ -749,6 +755,7 @@ case $1 in
         $0 13.2
         $0 13.3
         $0 13.4
+        $0 13.5
         $0 14.0
         $0 14.1
         $0 14.2
