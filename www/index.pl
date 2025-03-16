@@ -543,7 +543,7 @@ FU::get '/info/about' => sub {
 };
 
 FU::get '/browse/search' => sub {
-    my $q = fu->query(q => { onerror => [''], values => {}, scalar => 1 })->[0];
+    my $q = fu->query(q => { onerror => '', accept_array => 'first' });
 
     my $name = $q;
     my $sect = $name =~ s/^([0-9])\s+// || $name =~ s/\(([a-zA-Z0-9]+)\)$// || $name =~ s/\.([0-9][a-zA-Z0-9]*)$// ? $1 : '';
