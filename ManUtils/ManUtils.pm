@@ -15,6 +15,11 @@ sub fmt($input) {
     # $MANWIDTH works by using the following groff options: -rLL=100n -rLT=100n
     push @cmd, qw/-mandoc -Tutf8 -DUTF-8 -P-c -rLL=80n -rLT=80n -/;
 
+    # tix comes with* a custom(?) man.macros package. But it looks okay even without loading that.
+    # (* It actually doesn't, the tcllib package appears to have that file, but doesn't '.so' it)
+    # Other .so's are just turned into a link.
+    $input =~ s/^\.so (.+)$/$1 eq 'man.macros' ? '' : ".in -10\n.sp\n[[[MANNEDINCLUDE$1]]]"/emg;
+
     $input =
         # Disable hyphenation, since that screws up man page references. :-(
         ".hy 0\n.de hy\n..\n"

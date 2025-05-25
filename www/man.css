@@ -51,9 +51,9 @@ main.thin { max-width: 700px; margin: 0 auto }
 .pkgpage section:last-child { padding: 0 10px }
 
 #manbuttons h1 { display: inline; margin: 0 20px 0 0; vertical-align: middle }
-#manbuttons ul { list-style-type: none; display: inline-block }
+#manbuttons ul { list-style-type: none; display: inline-block; margin: 0 0 0 15px }
 #manbuttons li { display: inline-block }
-#manbuttons li a { display: inline-block; outline: none; margin: 0 10px 0 0; padding: 5px 7px 8px 7px; text-decoration: none; border-top-left-radius: 7px 5px; border-top-left-radius: 7px 5px }
+#manbuttons li a { display: inline-block; outline: none; margin: 0 10px 0 0; padding: 5px 7px 8px 7px; text-decoration: none }
 #manbuttons li a:hover { background: #f0f8ff }
 
 .manpage nav { background: #f0f8ff; color: #036; float: right; padding: 8px; width: 250px; margin-bottom: 10px; border-radius: 8px; }
