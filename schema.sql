@@ -14,9 +14,11 @@ CREATE TABLE contents (
   -- encoding conversion and removing 0-bytes. This means taking sha1(content)
   -- may not necessary match the hash, and it's possible for the same content
   -- to be in the database under multiple hashes (but I suspect that's rare).
-  hash    bytea      NOT NULL UNIQUE,
-  content text       NOT NULL
+  hash    bytea NOT NULL UNIQUE,
+  content text  NOT NULL,
+  html    text
 );
+CREATE INDEX contents_nohtml ON contents (id) WHERE html IS NULL;
 
 
 -- Unique man page, as identified by name & section

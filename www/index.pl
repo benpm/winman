@@ -709,7 +709,7 @@ sub man_nav_($man, $url, $toc, $htmllang) {
 sub man_page($man, $url) {
     fu->set_lastmod($man->{released});
 
-    my($hash, $content) = fu->SQL('SELECT hash, content FROM contents WHERE id =', $man->{content})->rowl;
+    my($hash, $content, $fmt) = fu->SQL('SELECT hash, content, html FROM contents WHERE id =', $man->{content})->rowl;
     if($url->{fmt} eq 'raw') {
         fu->set_header('content-type', 'text/plain');
         fu->set_header('content-disposition', sprintf 'filename="%s.%s"', $man->{name}, $man->{section});
@@ -724,11 +724,11 @@ sub man_page($man, $url) {
         my $data = $content =~ s/^\.\\".*//rmg;
         if ($data =~ m{^\s*\.so (?:[^\s]*/)?([^\s/]+)\s*$}s) {
             ($follow) = man_pref_name $1, SQL 'v.id =', $man->{verid};
-            $content = fu->SQL('SELECT content FROM contents WHERE id =', $follow->{content})->val if $follow;
+            ($content, $fmt) = fu->SQL('SELECT content, html FROM contents WHERE id =', $follow->{content})->rowh if $follow;
         }
     }
 
-    my $fmt = ManUtils::html ManUtils::fmt $content;
+    $fmt //= ManUtils::html ManUtils::fmt $content;
     if($url->{fmt} eq 'txt') {
         # TODO: The 'txt' format is kind of broken right now as it includes our HTML formatting codes.
         # This feature is a WIP and not advertised at the moment, anyway.
