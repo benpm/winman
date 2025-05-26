@@ -12,3 +12,7 @@ PSQL="psql -U manned -Awtq"
 
 echo "============ Updating SQL indices"
 $PSQL -f update_indices.sql
+
+echo "============ Updating HTML cache"
+test -f .config && source ./.config
+./cache-html.pl --batch=5 --delay=0.5 --maxbatches=100

@@ -21,7 +21,7 @@
 use v5.36;
 use FU::Pg;
 use Getopt::Long;
-use Time::HiRes 'time';
+use Time::HiRes 'time', 'sleep';
 use Cwd 'abs_path';
 our $ROOT;
 BEGIN { ($ROOT = abs_path $0) =~ s{/util/cache-html\.pl$}{}; }
@@ -33,7 +33,7 @@ my $verbose = 0;
 my $delay = 0;
 my $batch = 1;
 my $maxbatches = 0;
-GetOptions('verbose' => \$verbose, 'delay=i' => \$delay, 'batch=i' => \$batch, 'maxbatches=i' => \$maxbatches);
+GetOptions('verbose' => \$verbose, 'delay=f' => \$delay, 'batch=i' => \$batch, 'maxbatches=i' => \$maxbatches);
 
 my $conn = FU::Pg->connect($ENV{MANNED_PG}//'');
 
