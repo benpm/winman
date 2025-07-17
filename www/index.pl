@@ -783,7 +783,7 @@ sub man_page($man, $url) {
 FU::get qr{/([^/]+)(?:/([0-9a-f]{8}))?} => sub($name, $shorthash=undef) {
     $name = normalize_name $name;
 
-    my($man, $sect) = man_pref_name $name, $shorthash ? SQL 'f.shorthash =', shorthash_to_int $shorthash : 'true';
+    my($man, $sect) = man_pref_name $name, $shorthash ? SQL 'f.shorthash =', shorthash_to_int $shorthash : RAW 'true';
     fu->notfound if !$man->{name};
 
     man_page $man, ManUrl->new(
