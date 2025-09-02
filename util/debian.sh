@@ -75,6 +75,10 @@ case "$1" in
         index_deb debian-trixie $CMIRROR trixie "main contrib non-free" cmp amd64
         index_deb debian-trixie $CMIRROR trixie "main contrib non-free" cmp all
         ;;
+    forky)
+        index_deb debian-forky $CMIRROR forky "main contrib non-free" cmp amd64
+        index_deb debian-forky $CMIRROR forky "main contrib non-free" cmp all
+        ;;
     old)
         $0 buzz
         $0 rex
@@ -96,6 +100,7 @@ case "$1" in
         $0 bullseye
         $0 bookworm
         $0 trixie
+        $0 forky
         ;;
     all)
         $0 old
