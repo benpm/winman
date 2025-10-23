@@ -4,7 +4,7 @@
 
 VMIRROR=http://vault.centos.org/
 CMIRROR=http://centos.mirrors.ovh.net/ftp.centos.org/
-SMIRROR=http://mirror.transip.net/centos-stream/
+SMIRROR=http://mirror.plusline.net/centos-stream/
 
 # Centos 3.1 - 3.6 (doesn't have useful repo metadata)
 centa() {
