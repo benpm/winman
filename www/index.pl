@@ -20,7 +20,7 @@ use ManUtils;
 # Database must be configured through env vars
 FU::init_db(sub { FU::Pg->connect('')->set_type(bytea => '$hex') });
 FU::debug_info('/fu-debug', 'debug~', 10);
-FU::log_slow_reqs 500;
+FU::log_slow_reqs 200;
 
 
 FU::before_request {

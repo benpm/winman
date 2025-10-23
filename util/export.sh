@@ -5,7 +5,7 @@ set -e
 mkdir -p ../dl
 
 # Only run once a week
-[ -e ../dl/current ] && [ -z $(find ../dl/current -daystart -mtime +7) ] && exit
+[ -e ../dl/current ] && [ -z $(find ../dl/current -daystart -mtime +6) ] && exit
 
 # Only keep the last dump
 rm -rf $(printf '%s\n' ../dl/????-??-?? | sort | head -n -1)
