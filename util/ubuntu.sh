@@ -152,6 +152,9 @@ case $1 in
     plucky)
         stdrepo plucky $CMIRROR amd64
         ;;
+    questing)
+        stdrepo questing $CMIRROR amd64
+        ;;
     old)
         $0 warty
         $0 hoary
@@ -197,6 +200,7 @@ case $1 in
         $0 jammy    # until 2032-04
         $0 noble    # until 2034-04
         $0 plucky   # until 2026-01
+        $0 questing # until 2026-07
         ;;
     all)
         $0 old
